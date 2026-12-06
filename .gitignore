@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+# copyrighted reference material: kept locally for comparison only
+references/*
+!references/README.md
+taste/**/source.*
+.pnpm-store

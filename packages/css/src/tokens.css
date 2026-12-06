@@ -1,0 +1,86 @@
+/* @mako-ui/css — Design Tokens
+ * Pixel-accurate 1997 PSX Final Fantasy VII UI library.
+ */
+
+@font-face {
+  font-family: "Reactor7";
+  src: url("./fonts/Reactor7.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mako Pixel";
+  src: url("./fonts/silkscreen-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mako Num";
+  src: url("./fonts/press-start-2p-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Ground & 4-corner window gradient (customizable like Config -> Window Color) */
+  --mako-ground: #000000;
+  --mako-win-tl: #0000b0;
+  --mako-win-tr: #000080;
+  --mako-win-bl: #000050;
+  --mako-win-br: #000020;
+
+  /* Window bevel frame */
+  --mako-border-outer: #101016;
+  --mako-border-slope: #7e808a;
+  --mako-border-light: #eceef2;
+  --mako-border-mid: #989aa8;
+  --mako-border-inner: #44466c;
+  --mako-border-shadow: #181a48;
+  --mako-radius: 6px;
+
+  /* Exact FF7 typography: Reactor7 for menu text + bitmap badges & wide digits */
+  --mako-font: "Reactor7", monospace;
+  --mako-font-pixel: "Mako Pixel", "Silkscreen", monospace;
+  --mako-font-num: "Mako Num", "Press Start 2P", monospace;
+  --mako-font-size: 32px;
+  --mako-line-height: 0.92;
+  --mako-text-shadow: 2px 2px 0 #000000;
+
+  /* Ink colors */
+  --mako-ink: #f0f0f4;
+  --mako-ink-label: #38c8e8;
+  --mako-ink-label-hi: #7cf4ff;
+  --mako-ink-muted: #72748c;
+  --mako-ink-yellow: #f0e442;
+  --mako-ink-red: #e83838;
+  --mako-ink-green: #5ce46c;
+
+  /* Gauges & tracks */
+  --mako-track: #44444c;
+  --mako-track-dark: #1c1e38;
+  --mako-hp-start: #2444dc;
+  --mako-hp-mid: #6088f4;
+  --mako-hp-end: #c4ccff;
+  --mako-mp-start: #20cc7c;
+  --mako-mp-mid: #5cecb0;
+  --mako-mp-end: #b8fcf4;
+
+  /* Exact pixel-extracted PNG sprites */
+  --mako-cursor-url: /*__HAND_URI__*/;
+  --mako-orb-magic-url: /*__ORB_MAGIC_URI__*/;
+  --mako-orb-support-url: /*__ORB_SUPPORT_URI__*/;
+  --mako-orb-command-url: /*__ORB_COMMAND_URI__*/;
+  --mako-orb-independent-url: /*__ORB_INDEPENDENT_URI__*/;
+  --mako-orb-summon-url: /*__ORB_SUMMON_URI__*/;
+  --mako-slot-single-url: /*__SLOT_SINGLE_URI__*/;
+  --mako-slot-linked-url: /*__SLOT_LINKED_URI__*/;
+  --mako-slider-thumb-url: /*__SLIDER_THUMB_URI__*/;
+
+  /* Motion */
+  --mako-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

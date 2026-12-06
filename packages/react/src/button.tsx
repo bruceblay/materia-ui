@@ -1,0 +1,38 @@
+import * as React from 'react'
+import { Button as UiButton } from '@ui-sdk/react/button'
+
+export type ButtonVariant = 'window' | 'ghost' | 'destructive'
+export type ButtonSize = 'sm' | 'md' | 'lg'
+
+export interface ButtonProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  disabled?: boolean
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void
+}
+
+export function Button({
+  variant = 'window',
+  size = 'md',
+  className,
+  disabled,
+  children,
+  ...rest
+}: ButtonProps) {
+  const classes = [
+    'mako-button',
+    variant === 'ghost' && 'mako-button--ghost',
+    variant === 'destructive' && 'mako-button--destructive',
+    size !== 'md' && `mako-button--${size}`,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <UiButton className={classes} disabled={disabled} {...rest}>
+      {children}
+    </UiButton>
+  )
+}

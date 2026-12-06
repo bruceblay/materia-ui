@@ -1,0 +1,43 @@
+{
+  "name": "@materia-ui/react",
+  "version": "0.1.0",
+  "description": "Fan-made React components that look and feel like Final Fantasy VII menus. Behaviour and accessibility by ui-sdk.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./styles.css": "./dist/mako.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "keywords": ["react", "ui", "retro", "jrpg", "final-fantasy-vii", "ff7", "game-ui", "components"],
+  "scripts": {
+    "build": "tsup && node copy-css.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@materia-ui/css": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

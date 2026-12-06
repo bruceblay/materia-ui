@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Late-90s JRPG Menu System</title>
+<style>
+  @font-face {
+    font-family: "Reactor7";
+    src: url("../../packages/css/fonts/Reactor7.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Silkscreen";
+    src: url("../../packages/css/fonts/silkscreen-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Press Start 2P";
+    src: url("../../packages/css/fonts/press-start-2p-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  :root {
+    --canvas: #141414;
+    --canvas-ink: #8a8a8a;
+    --canvas-ink-strong: #ededed;
+    --canvas-panel: rgba(28, 28, 28, .92);
+    --canvas-line: rgba(255, 255, 255, .1);
+  }
+
+  :root {
+    --taste-ground: #000000;
+    --taste-win-tl: #0000b0;
+    --taste-win-tr: #000080;
+    --taste-win-bl: #000050;
+    --taste-win-br: #000020;
+    --taste-border: #eceef2;
+    --taste-ink: #f0f0f4;
+    --taste-ink-label: #38c8e8;
+    --taste-ink-muted: #72748c;
+    --taste-sans: "Reactor7", monospace;
+    --taste-pixel: "Silkscreen", monospace;
+    --taste-num: "Press Start 2P", monospace;
+    --taste-radius: 6px;
+    --taste-ease: cubic-bezier(.2, .8, .2, 1);
+    --taste-cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAWCAYAAABKbiVHAAAEaUlEQVR4nKWWWVMiSxCFE8UNFRBEBPdwN6YnCPUf+LMNn/TBmIcrIRqDjgsjqMgOCq7gjS+dIhBFr3Mromm6s6ry5MmTWW2TLw6Hw7n7kb1SKX2Xvxz2rwIJBHyW3W6XtrY2eX5+1nt7e7s8Pj7K3d2dpFKy+7eg7P+FAbe7zyoUbiJer8vq6ekRr9crw8PDeue5UqlIIpGQ8/Nz6erqsngWeQH13vD5Bqx0Oh9pfAd4WysQXq/Lcjqd6qxYLMrt7a24XC7x+/0yNjYmi4uLMj09LW63W66vryUajcrR0ZFsbW1JrVYTm82mjFWrVWWN/93d3VIqlcThcKi9o6MD8JLL5SSZzERs76VhfHxcZmZmZGRkRBfFYjG5ubmRwcFBmZyclGAwKLOzszIxMSEDAwPy8PAgZ2dnEo/HX+i226W3t1edA6wRDDbSCYBsNqsBrK+vy48f/0TepIlIl5aWJBQKSV9fn7JitAEjCwsLOocUwRyR4QDGuAOMiGERoNhhx+zx9PQk+XxeOjs7FVwqldI1rzQDK36/15qampKVlRUFA/1swsJAIKBsGJ3wDhsbcd3f3ysLRA0T2AEEs4DEBhCzhjnYeGZNHQxAgsEha35+XtbW1jQVRGci9vl8KlgcwAYCJWIiJNpMJqMOTk9PlQVSyh4AwAYDsERa2JeUkabNzU3Z2NiQaPQogoDrzKCDubk5WV1dVYcGDBdaMVESBXpgXF1dqUNYQZSsw55MJiUcDiuD5XJZ57AGFgAHGALZ29tTrb0qbY/HacEAeqBC8vm8qh5ApqKImIuNzIANqCdK/uPw5OREDg4OZGdnR/dhwBTzCAh2YRPQv36dRhp7koLJ5UoR+gN6gM5SqaSLjVANADYxIsQ59GO7vLzUZ4CPjo4qm7AGQwQEM6lULpJK5V4VS3NjrKepsQ/kcjmNhkhwQnq4AwThGTBUAhUHI0YzzCEIdAaTDPT1nvPmYUe8pIlooPD4+Fg7KZvzzDCNizlowGxOoyMA+hKsbG9vqw2ABNLf318v82q1aiUSsvsRIGUGYeHQlGatVtOLrlsoFF51Ucqd96SPOQDnTrXRk2CUZ44H5sEUmhsaGmJvK5NpDcj+x7DLRBbjuFgsavkCjP+mizIAQUeGEfRBWg8PD7WiTM9AQ+l0Wp9hhkoDzEupF1qnyRyELCRKcp1IJLQEyT2Chg30gCihnh5Cc6Ry0A0lairp4uJC13E0mCZJVbEPgv5QM/xwIsfjcWt/f1+Wl5eVagAQCdpBJzzzH8oRNCwyDxtskE7mwKzpsNjQGeyxBvunYEhVOLy3Wy6Xtd9ks1ndnFQZEKTB9AeqjVTBBOkwzzDHfEBwCouIRYoAg6hjsYR22lZg3pzaodA3y3wymCPeCJroqBzeezwePXFhB+AEEYn8rH+j4LT5q/DT0m5+gQae/hxo5iDjYlBN5hQnevQBawA1emh0+NWvvZYfV9JicKDiHMZ+/z5/87X2FeefgvlsNIL9v86bx790clZBWWtmdwAAAABJRU5ErkJggg==");
+    --taste-orb-magic: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAACj0lEQVR4nF2Sz0sUcQDF38zO+J2Znd3N3XV/uNFCCpIRLraiBRtBbIcg+gPCS9FJJC/RpTp1rUPQoVPldqhQyosiCx40wqBiEwsTy1/rqvt715nZ+bEzEwmV9k7v8D6n96HwX6bfzA/ZtDEo6XqsUClCbmqZcCSSunrlwuODO+pP+fRuNVGrFdL5wjqR1RoWlpawp0qwWQe6uk9A0zTN62pNDl+/NvcXHHs1k4if7pmdnnqLyckxdHV34PPiAjiPC6xI4A8FUS1VwdAsBnr7zt28MTzH/Aajx4PpmbkpfFx4D5Y3ER/owVL2GypyHk2dAsVZIBwHwlDYyWfTADj68ZPRobpSIuMTL5EvZcG7CfrO9CLaGQXvIbBoA5qlwWJNyLqEta01MnJnZIgafT0+v731sz+3s4r1jRWUK7sgAoG3PYgWkUNFkWDBhii6QWiCk52n8P3L8geG49mYZjfQaDZAxBY4VBa0wIL3OCH43TAVFnKjATA0bIqGbhnQm0aMcbA0LJgw7SZ4txNBVwQUccB3LAT/0SA8qoJqvQaW5sDTPAAHTBpgJFnOCC6hX/SIMGgdxd0yZE2FVqAgc01otgnd0OHmHRAFN3jWiRaBzzC5XC7V1u7vpxgTe2YdNVqCKhWh2Cpqeh001wLB50RbWwh+oRVW1QYRudT+j08nnqtgDaLYEhazX7FZy0ExDRAXD87lRCAQQsQXgkAJaOw0tLuXb3H7P5bL1aTHz80KHgHxs3GE69uoagosBvtgOBCE4BAgF2X82FhJHlLu4bNHCV+0Ne3tPEJ2lQL2VBmGbYETeHi9PhiSoW0uryfvXbz9T7mDuf/iwVBfoncwGAjHSpUyLMvKGFozdanj/CHJfwG85RV7hSyiVwAAAABJRU5ErkJggg==");
+    --taste-orb-support: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAACh0lEQVR4nF2SvWsTARjGn/v+yuVy18tHq61ara0WadDBKWP+A9eIk0sttKDgUlAUFN1KnR0iOBR1URBTEFsiFZFmqGhRmiZN0kvaprn08n2XkwYs1nd4eYff8/IMPwL/zcLCq8licTuWzxbDFbMBjhFSfXogPntv6tm/HPH3WF1djyQ/f0p8XHzPWZaFdsuFwCvweBSwDA+Kolok1Y0+j88vH/Lk4UqufIssLn5YWltb49ptGzMzd6BpAQAUtrIGzEodNM1xLCMu3Z99GjkKGoaRyBe2kMvloPoCYBkJw6cvgKE8ICFCEjXwrA81y0bRKCd6VV+8fD1pmub815UvyGZzsCoNnB0eRaNugyQ4uF0GdsdBIOiHqsrgBGC/YtyiVZ8/ltnMg6Z5KF4dlNvExkYB42MTCPUPgSFFrP/6DddhIUo+hEIKOk4zRrsuGbZtF6KgwPbS4FkCkmRjdGwCjkNDEmSMUSI4loRLduCCgk/rC9M1qwWvrIFwWNCkhe3CLmqWhUy2AEn0gWO94HkJuq5CVljslrewmc6CzueMlKbpVxVJh0eqgmZkUPQOzIMaJI8OkmbQ7XRBMiy8Pg3t7gHaTjtFptPpOMvRUHUF/pAfe3v76O8/AZ7nYZr7aLZqGBwKYXAoiHanDlVT4Pf74z0BHj6ebw4MDHA8q2DkzBXkMyWUSiUIgoBAQIdH5kEQgIsO3r5703r0ZIqnD4O75XJU1bUlr6yjWq1CVVUoitwDZa8Inmexs2sgk0ljr1yMHlPuxs3bkZOhU4nzw5e5kXMXe5Xq9RoI0gFFAT9+fm8lk8vRubm7PeWOgkcPrj+YHB+/FAsGg2HLqqJjN1Iu7Pj09LVjkv8BDgn3ssbWbWkAAAAASUVORK5CYII=");
+    --taste-orb-command: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAACi0lEQVR4nGWSyU8TARjF3+zT2VptocUSEEMk6EFiNMVDUWMaj/4BxoseGxPu6h/gxUQNB2PiAgdFJYaTMU0wgpq6xQIhgBgaWdrS0pahna3Tzpg2mii+w8t3+L3L+x6BPXr9Mhl3SftStVYbKJS3odWtVEc4PHbxwrmRvzniz/H1XTqqqoVEvvCT00wVc0tLqJhVuAyFviP9sCzL2i/vi129cnmmyZNNezE+FfWHlOmV1XnuyfgDLK+ksLD4CfnSOvjaFuytBZR+fOZWZ99M375/N9rM0E3rPhRMTM28wpe5DxC9wInBY8hmF6FV8ygWCHg4BzzvAUOzyOXXEwB4cuTeaHxXL3ITk0+RL25AljicPHUcfYd74POyIAkLTsMAS9uwrF1Y+Q1u+PpwnBh9NpHMbq5GMrk01MwqitsZiCKHznAHZImHpu0CcCHLPpAUD+rgUSzPfv9I8x5mwHINyKQNR2JhaAxEgYHPJ6I9oEDTaOh6FQzjgiAddLMNFAl7gKYYEg7qcJ06vIoIReoEx1Ho6e5AV1cIhr4DVS2BJFlQlNiqkyTroKualhJkMUJYEkiCRjZTgGno2Mo54FkNrmPArtUgCD4IggyW4yEKbIrOZDJjbQcCEa9EoWGXQUJFRbXhNqqomQw8PAHFLyIYbIMoBVFWAVlix1oDeDj52ARjc72chbX0N+yU1lCv61BkForMIxQKoa29CwQlIZOzrNPnr/GtP5ZKOzFvgJ9WFAFDQxGo5TAsowyabvwOhkExEvIFHen0fOyfyd16dCd6pj+Y6Ov1cVplE4ahwnVqEAUP/AE/KtW6tbi0Fhs8e6M1uf80+fxmvLL9NumaKdNU35t6eSZZyk3F94K/AHIhGbey23y/AAAAAElFTkSuQmCC");
+    --taste-orb-ind: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAACjklEQVR4nF2SPWgTcQDF331fkktzl1w+WpPY9GNQFONiQW23IDgpqJN1EUTI7FBEBBfdBKW4uQRKK0WKRRDTQVsJCopZStOixsamTWzay+f/LrkkJxXU1je94f2m96PwXxbmU3FCyLhWI1FNK0Og+bRHVhJXrp+b3L+j/pSnT2ZGh4ciyVKxIKyvr0PTKiBEB0dxkJ09cDqdTYYXYjduXVv6Cy68So32B0OL6U8fMTM9hVqlinwuD5bmoLrd8KleqKqKYDgEu+Iai0/cXKL3QMXtSr57+wYvX8zjZ34bF89fwLGhI1AdPWDMLizSRHmrgG+ZDIr5jeQeQ9+98yBOWxBSSymsLa/BLwdw9dI4BnuHwLUY1AtVdBtt0CYFo6KjWTWEx/cm49Tc7Ov3G1+zIyufl5HNZKEVK7CzImTRCZfkgEHqkCQ7OJGD5JYRHO5HrlT8wDpEe9TUW9ArBgRLgIuTQbUo+D0BqLKCtt0AwzMAbcEmShAsEWhTUZZnBfA0Bwdnh6iI6PI0dM3A8cGT8CpudDttEKOGmlEFK3BoNdoob1fAtoielh2ukaC3DybbAemYKHU05DJ5mKoJWXGCF2wI+RT4wn4YbAvEaqfp3PdswmkTEe47BI/UA65Lg2kBsk0B1xVhoyU4WAkuwQUHZ0Ndq2GnUEr8/nHu0TNDoWShsWmg/KOByiYB0ZrgGR4DkRBknwRvnweeoIKVzdXm2Ykxkd0Dy7vbMZ8qLwYDfgwoTphhwNJZGKSJ8OEAWAEwKR27Ozv4sroWO6Dc8/tTo0FXOKk6egU0GLTrFEjNQCQSgsW0sVsvNQvlrdjp22f+Kbc/0w9n46dOjIx361TUzkqgWCqtVbTE0cv9ByT/BcOUA78Tsn6PAAAAAElFTkSuQmCC");
+    --taste-orb-summon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAACfklEQVR4nF2SO0wTcQDGv3v07vr/3/V6d/SJkBCJDg7WiQk10WpI0ITBxaQzQ2Nios6O4OaALOhUXcE4ONgNJjVqQ4xo1KAplL7p8170rgYTFfymb/h+0/dj8F9erm5keVbIuH0nZZkmbNssqEYod/3m5UdHd8yfsvlpa7pS2su3duvi9udtWPs91MoVaLqCkBECJ4sO1ZX0/K3sxl8w9+zp9KnTE+sv1lbx9cMWBm0H7XIDZqeNRCwKNRqGCRtnzp1FbGzs/PztexvsITh5cjz/89sWasUf4H0Xs1cuQpMFUJ5Bc68Iq16BVaug8v0LWrvF/CHDLi0tZwe2I+ZWnmDz9RsIQx9zszNIjGgwFAKnsw+ZZTGuhuG3uugUd8SHd+9k+Xg0kdl8VwBFAA4r4OPb97h2dQZJIw5NlqFMTqJTrSIIAyQoYSwUQaPcyPCSGEwN7AF41wPxeAwFCpXKGI3EEFVV+JaJPiEgggBWDCDoMWAdP8WLvAjWY6CJCiTigPocQrKKmKoipungFRkuIWB9H5wogHICOK8P3uxZBYXSqeRIFP0DH3XHB2PasOotuD4DIcAhOBxC13QIMoFHKaSeVeBLpZ1cXJGn2EQUnQMHg24PvcY+rEoVXcsB0RQQKkBXKUQtjB7LQSRi7vePayuPbdJsiG65inqxjHapCqZvwaAyklEN4REViqHBoxJ2Lcu5tLAo8Ydgs1lPh8TAup6IIKmE4UYTGLa6oAwQMcIIGQq6rIe656DU3EsfU+754oPpUYnmdYGIrO3Abe6DcV0osgSiUbR919lu1dIX7i/+U+5oXi0sZ0+MxjNE4FKm1cWQ8wpEIbmJuRvHJP8F2JsAf1crg/0AAAAASUVORK5CYII=");
+    --taste-slot-single: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAACqklEQVR4nJ2UzUsbURTFz4xRmcSvxEkwmnaMEANGDURpIZZQ2oVLtf+QuJbuxF1xV0Ip0lWR1rqRSBa2KEVBVHQRRHE0agSjib5yLsTaxlTTC/P15r3fu/e8ey/wgFlWWDmdHmUYbuX3B9VD87X7Bk0zoAzDQGNjI0KhEPh+dXWF+vp65HI5HBwc4OTkBJubP8vWO/4e8HqfqK6uLnR0dCAajaKnpwfd3d3QdV2gBKZSKWxsbMDlcqmVlbRWERiLxVU2m8Xw8DCCwSD8fj80TcPu7i6Ojo4E2N7ejtbWVsRiMdnE4/GohYXPWhlwaOi1ury8RCKRwMjICE5PTzE6+sa+T5KJiXGzublZIqitrUU+/0otLS0IVOdtYGBI5fN5uN1ujI2NwefzVYTRxscn7HQ6jYaGBni9Xpk/OPhC3QILhQJaWlrQ29uLzs5ORCJ9FWElSyY/2Pv7++JhW1sb6PEtkFpYloVIJIJE4uWDsJJNTr61i8UimpqaJCNEQ4ZL4eldaZdqLJfLweFwyAFGo8+VfnFxIT9cLpfkW7VWLBblEu8cDuj8YMhMWg78jxUKBXnW1dVBF6qu4+zsDOfn51XDDMOAUkq8pHT6+voPjR/b29vY29urGuh0OgVI6ZiLcspMaJbSzs4OZmbemY+FTU9PmdfX1wJjIdAEeHNzA+YUgSy9x0BnZz+aLMlsNiuw4+Pj38C1te8aK8W27dtOkky+rwidn/9iHh4eIpPJCIjap1LfpPT+6BShUJ9iPoXDYQQCAWkE8XhcSoueMBI2iNXVVSwvL2Nra0sOc3Hxa3lzoLG/WZYlHYe6ssNQcFYCw+I7NeMB8uIGd2FlHpasv/+Z4mRWDz1lajGsmpoagVAabjo396ls/b3Au+bzPVX0isnLxLXtzD/X/AI31ktF5Qb1HQAAAABJRU5ErkJggg==");
+    --taste-slot-linked: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAUCAYAAAD2rd/BAAAFCUlEQVR4nK1XWUhcVxj+Zxy3qHG77tuo4DoOWjeCsbUo2KIPVutDsQ0lhBaTWn0J7VuIkT5EbAyURAkhJkIihEKhWFIlkUFFMClCJK6g4q6M+zI6o57y/e0dHJ3ojOSH4c65c/jOd75/HQWdYrm5BcLb25tUKhWvW1qaFPQBrLDwS+Hh4UFCCFIoFPTs2SObcK1uungxj0nm5ORQaGgoBQUFkaurK+3v79P6+joNDg7S0NAQ3b9/xy7yMTFaERISQikpKfyJiYkhZ2dnAvHp6Wnq6Oig4eHhE8kf+0GjSRNFRUUUFxdHfn5+THJnZ4e2trZYDScnJ15vbGxQb28vNTc/sIl0XFyyAMm8vDxSq9Xk6OhI4+PjtLm5SV5eXizI0tIS446MjFBDQ71VXIuXFy58KjQaDZWWlpKLiwsDLCws0NTUFCsLsr6+vuTj40Nubm40MzPDaj9+3HgiaY0mTSQnJ1NhYSFFRUXR3NwcTU5O0srKCs3OzpK7uzsFBATwmcCfn5+ntrY2evHij2O4/wUmEaWmZom0tDTKzs6m4OBg6u7upuvXf9JbI1BS8oWkVCopPz+fFSkoKBGtrb8r3hcGarWa4DWtVks9PT1UUVFpFbeg4HMJZ2M/uJhMJvHyZasFLi8yMz8RUCwzM5OKi4upq6uLbty4aRVUtrKyrxgcqsghcvt2tQV4VdXPAjF6/vx5SkpKYi9dvfrDibiXL38rYT9w+/v7Sa/XU3v7n2Zc/pKR8bFISEhgUCRCWdk3J4LKdunS11JkZCSFhYWRp6cnQXXEuslk4gOVSiU/cZm1tbX3KnvUrl0rl1A5lpeXOSyfP2+2JJyeni2gbHR0NF258p1NoIdJIxZBEqUPJHEYPiqVinZ3d1lZna7TLtzy8u8leA4XbWpqMBNWxcenCKPRSP7+/oRSZq+hJB0cHHB5gpogajAYWGlXV1fGRaXR6TrtwsVF9/b2yMHBgbTaDPH2ba/CnHT4AQedxVAxIiIiSJIkJomDULJwkNFo5PgFdmPjA7twgQUc2WOyqWRwbEBNtNdQSxGjKHlwPS6Pugpcg8HAayhsr8FbwMClLQjjILwYGxs7k8oghFgDSdRT2ZDdHv+HC1Sy15DEyI3t7W3GMBN+86ZLkZiYKtBdzgKMbgi3o31DDXgLRHEJpVLJ3REXefq0xS5ceQxA0snxC+MvSUnpAgfFx8dTamoqVVfX2JTRVVU/SouLi9y1VldXmZxcKaCKSqXisoQYR0OqqfnFJtzKygppdHSUgI2w6unpMBNmSREKKEs4FAfU1/8qnQZ6795vEvZCAaiJZANwZ2e7Qqf7m596vZ5dClwMN7du3TwV9+7dOxI8hRiWK8VhUxxuodiEaQqtEV2strbOqiJPnjRJ6IYDAwPmLvf6dafVBEhI+EggeTAjIGxQ5h4+fGQVt66uVurr6+N8AiaIH8W1WGRl5Qq4E20aNRmxmJiYyIMJKgi8AMMIiJlAnmeP9vujlpPzmYBSiGUkeXh4OKWnp7O75dIFT01MTDBZxC7evXr11zHcYy8wBCH+oDYmq8DAQCYGsrgxCKJlYlKDm9+9+8em0qLVZrAHZeKxsbHsSSSXHI7Aw/SGixxOtBMJw86d8xHy3ItklKsHLiKXGMT99vayXXXQ2ztIyF5C2cLF5X8cUBpPrNfXF20f4I+au7skZFDY5qb+g/xFcnb25EkOigPfYFixCfdfnWKQbc8xMvgAAAAASUVORK5CYII=");
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · LATE-90S JRPG MENU SYSTEM
+Source:   23 captured PSX-era RPG menu screens (500×375) · measured 2026-12-06
+Feels:    crisp royal-blue overlapping windows on pure black; cylindrical silver bevels, pixel-snapped Reactor7 type, raster sprites
+Rules:    - Every panel uses a 153deg four-corner gradient (#0000b0 TL to #000020 BR) with background-clip border-box on #000000
+          - Borders use a 6-layer cylindrical silver bevel (2px #eceef2 ridge, 3px dark inner inset, 2px outer rim, 6px radius)
+          - Menu text is Reactor7 400 at 32px (2x pixel grid, no antialiasing); LV/HP/MP use Silkscreen 700; digits Press Start 2P
+          - Primary ink #f0f0f4 and cyan labels #38c8e8 always carry a hard 2px 2px 0 #000000 drop shadow, never blurred
+          - Active selection uses the pixel-extracted 35×22 white glove straddling the left border with a 3px stepped horizontal bob
+          - Config sliders use an 18px translucent slate track with a flush 14px inset metallic block thumb, zero overhang
+Swaps:    PSX bitmap menu font → Reactor7 (CC BY-NC-SA 3.0); bitmap numerals/badges → Press Start 2P & Silkscreen (SIL OFL 1.1)
+Avoid:    blurred drop shadows, border-image gaps, wide modern sans fonts, overhanging slider thumbs, CSS-gradient materia fakes
+Note:     source.jpg is the reference: not committed, remove it before sharing
+-->
+
+<template id="source" data-name="Source · main menu reference (500×375)" data-w="540">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink-muted); font: 16px/20px var(--taste-sans); }
+    .wrap { padding: 20px; }
+    img { display: block; width: 100%; height: auto; border-radius: 3px; }
+    .cap { margin-top: 10px; }
+  </style>
+  <div class="wrap">
+    <img src="source.jpg" alt="Reference screenshot of a late-90s RPG main menu">
+    <div class="cap">500×375 capture · kept locally for comparison only (gitignored)</div>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · royal blue gradient, silver bevel, cyan labels" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 16px/20px var(--taste-sans); }
+    .wrap { padding: 24px; }
+    .strip { display: flex; height: 108px; border-radius: 6px; overflow: hidden; outline: 1px solid #303252; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 12px; margin-top: 18px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 3px; margin-bottom: 6px; outline: 1px solid rgb(255 255 255 / .2); }
+    .role { color: var(--taste-ink-muted); font-size: 16px; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:18;background:#000000"></div>
+      <div style="flex:16;background:#0000b0"></div>
+      <div style="flex:16;background:#000080"></div>
+      <div style="flex:14;background:#000050"></div>
+      <div style="flex:11;background:#000020"></div>
+      <div style="flex:9;background:#eceef2"></div>
+      <div style="flex:6;background:#38c8e8"></div>
+      <div style="flex:5;background:#d48a94"></div>
+      <div style="flex:5;background:#5ce46c"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#000000"></i>#000000<div class="role">ground · 18%</div></div>
+      <div><i style="background:#0000b0"></i>#0000b0<div class="role">window TL · 16%</div></div>
+      <div><i style="background:#000080"></i>#000080<div class="role">window TR · 16%</div></div>
+      <div><i style="background:#000050"></i>#000050<div class="role">window BL · 14%</div></div>
+      <div><i style="background:#000020"></i>#000020<div class="role">window BR · 11%</div></div>
+      <div><i style="background:#eceef2"></i>#eceef2<div class="role">bevel ridge · 9%</div></div>
+      <div><i style="background:#38c8e8"></i>#38c8e8<div class="role">cyan labels · 6%</div></div>
+      <div><i style="background:#d48a94"></i>#d48a94<div class="role">EXP / Limit · 5%</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Reactor7 menu pixel font + bitmap badges and digits" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .card { padding: 24px; display: grid; gap: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #26284c; gap: 12px; }
+    .meta { font-size: 16px; color: var(--taste-ink-muted); font-family: var(--taste-sans); text-shadow: none; white-space: nowrap; }
+    .pix { font-family: var(--taste-pixel); font-weight: 700; color: var(--taste-ink-label); font-size: 16px; }
+    .num { font-family: var(--taste-num); font-size: 13px; display: inline-block; transform: scaleY(1.18); }
+  </style>
+  <div class="card">
+    <div class="row"><div style="font-size:32px;line-height:.95">Item Magic Materia Equip</div><div class="meta">Reactor7 400 · 32px menu</div></div>
+    <div class="row"><div class="pix">LV  HP  MP  LIMIT  TIME</div><div class="meta">Silkscreen 700 · badges</div></div>
+    <div class="row"><div class="num">2345/2345 30:30:46 47957</div><div class="meta">Press Start 2P · counters</div></div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · location, menu, counters and badges" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .wrap { padding: 24px; display: grid; gap: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #1e203e; padding-bottom: 10px; }
+    .meta { font-size: 16px; color: var(--taste-ink-muted); white-space: nowrap; text-shadow: none; }
+  </style>
+  <div class="wrap">
+    <div class="row"><div style="font-size:32px;line-height:30px">Sector 7 Reactor Deck</div><div class="meta">location · 400 · 32/30</div></div>
+    <div class="row"><div style="font-size:32px;line-height:30px">Equipment &amp; Materia</div><div class="meta">menu · 400 · 32/30</div></div>
+    <div class="row"><div style="font-family:var(--taste-num);font-size:13px;transform:scaleY(1.18)">2345/2345</div><div class="meta">counter · 400 · 13/16</div></div>
+    <div class="row"><div style="font-family:var(--taste-pixel);font-weight:700;font-size:15px;color:var(--taste-ink-label)">LV · HP · MP</div><div class="meta">badge · 700 · 15/18</div></div>
+    <div class="row"><div style="font-size:32px;line-height:30px;color:var(--taste-ink-muted)">Locked in field</div><div class="meta">disabled · 400 · muted</div></div>
+  </div>
+</template>
+
+<template id="signature" data-name="Signature · overlapping command menu with exact pixel glove" data-w="780">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 32px/0.92 var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .stage { position: relative; padding: 26px 146px 38px 16px; }
+    .win { 
+  background: linear-gradient(153deg, var(--taste-win-tl) 0%, #000068 50%, var(--taste-win-br) 100%);
+  background-clip: border-box;
+  border: 2px solid #eceef2;
+  border-radius: var(--taste-radius);
+  box-shadow:
+    inset 0 0 0 1px #989aa8,
+    inset 0 0 0 2px #44466c,
+    inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a,
+    0 0 0 2px #101016,
+    0 3px 10px rgb(0 0 0 / .75);
+ padding: 14px 44px 18px 18px; }
+    .party { display: grid; gap: 18px; }
+    .member { display: grid; grid-template-columns: 74px 180px 164px; gap: 16px; align-items: center; }
+    .avatar { width: 74px; height: 82px; box-shadow: 0 1px 4px rgb(0 0 0 / .85); overflow: hidden; }
+    .lbl { font-family: var(--taste-pixel); font-size: 15px; font-weight: 700; color: var(--taste-ink-label); }
+    .num { font-family: var(--taste-num); font-size: 13px; letter-spacing: -.04em; display: inline-block; transform: scaleY(1.18); }
+    .stat { display: grid; grid-template-columns: 32px 1fr; align-items: end; gap: 4px; }
+    .vcol { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .thin { width: 100%; height: 3px; background: #141638; box-shadow: 0 1px 0 #000; }
+    .hp { height: 100%; background: linear-gradient(to right, #2444dc, #6088f4 55%, #c4ccff); }
+    .mp { height: 100%; background: linear-gradient(to right, #20cc7c, #5cecb0 55%, #b8fcf4); }
+    .box { height: 15px; background: linear-gradient(to bottom, #191923 0%, #312f3a 22%, #524e56 50%, #676362 78%, #6d6d61 100%); border: 2px solid #d4d6e8; border-right-color: #a4a6b0; border-bottom-color: #9698a4; box-shadow: inset 0 1px 0 #14141e, 0 1px 0 #080814; box-sizing: border-box; }
+    .exp { height: 100%; background: linear-gradient(to bottom, #8d4e61 0%, #b07c89 20%, #f0bfc3 48%, #c88481 74%, #b27570 92%, #c9a19f 100%); }
+    .lim { height: 100%; background: linear-gradient(to bottom, #863087 0%, #a44694 18%, #d377c0 36%, #eea1e9 52%, #bd77cf 74%, #b26fbe 90%, #c892c2 100%); }
+    .cmd-win { position: absolute; top: 8px; right: 14px; width: 174px; padding: 6px 10px 8px 14px; z-index: 4; }
+    .cmd-item { position: relative; padding: 0 4px 0 14px; }
+    .cmd-item.active::before {
+      content: ""; position: absolute; left: -30px; top: 50%; width: 35px; height: 22px; margin-top: -10px;
+      background: var(--taste-cursor) center/contain no-repeat; image-rendering: pixelated; filter: drop-shadow(2px 3px 1px #000);
+    }
+    .foot { position: absolute; right: 14px; bottom: 8px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; }
+    .cnt { width: 196px; padding: 5px 10px; display: grid; gap: 3px; }
+    .cnt div { display: flex; justify-content: space-between; align-items: baseline; }
+    .loc { min-width: 330px; padding: 5px 12px; margin-top: -2px; }
+  </style>
+  <div class="stage">
+    <div class="win party">
+      <div class="member">
+        <div class="avatar" role="img" aria-label="Broadsword class emblem">
+          <svg viewBox="0 0 74 82" width="74" height="82"><rect width="74" height="82" fill="#101a34"/><polygon points="14,70 48,16 58,23 28,68" fill="#a8b4c8" stroke="#080a10" stroke-width="1.5"/><circle cx="44" cy="32" r="3" fill="#5ce46c"/><circle cx="38" cy="41" r="3" fill="#8a9cff"/></svg>
+        </div>
+        <div style="display:grid;gap:2px">
+          <div>Aether</div>
+          <div class="stat"><span class="lbl">LV</span><span class="num">48</span></div>
+          <div class="stat"><span class="lbl">HP</span><div class="vcol"><span class="num">2345/2345</span><div class="thin"><div class="hp" style="width:100%"></div></div></div></div>
+          <div class="stat"><span class="lbl">MP</span><div class="vcol"><span class="num">559/559</span><div class="thin"><div class="mp" style="width:100%"></div></div></div></div>
+        </div>
+        <div style="display:grid;gap:8px;padding-left:8px">
+          <div><div>next level</div><div class="box"><div class="exp" style="width:58%"></div></div></div>
+          <div><div>Limit level <span class="num">2</span></div><div class="box"><div class="lim" style="width:28%"></div></div></div>
+        </div>
+      </div>
+      <div class="member">
+        <div class="avatar" role="img" aria-label="Crystal mage emblem">
+          <svg viewBox="0 0 74 82" width="74" height="82"><rect width="74" height="82" fill="#081422"/><polygon points="37,10 54,41 37,72 20,41" fill="#32d498" stroke="#08141c" stroke-width="1.5"/><polygon points="37,10 54,41 37,41" fill="#b4ffe2" opacity="0.7"/></svg>
+        </div>
+        <div style="display:grid;gap:2px">
+          <div>Vex</div>
+          <div class="stat"><span class="lbl">LV</span><span class="num">44</span></div>
+          <div class="stat"><span class="lbl">HP</span><div class="vcol"><span class="num">2067/2067</span><div class="thin"><div class="hp" style="width:84%"></div></div></div></div>
+          <div class="stat"><span class="lbl">MP</span><div class="vcol"><span class="num">458/458</span><div class="thin"><div class="mp" style="width:72%"></div></div></div></div>
+        </div>
+        <div style="display:grid;gap:8px;padding-left:8px">
+          <div><div>next level</div><div class="box"><div class="exp" style="width:74%"></div></div></div>
+          <div><div>Limit level <span class="num">2</span></div><div class="box"><div class="lim" style="width:84%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="win cmd-win">
+      <div class="cmd-item active">Item</div>
+      <div class="cmd-item">Magic</div>
+      <div class="cmd-item">Materia</div>
+      <div class="cmd-item">Equip</div>
+      <div class="cmd-item">Status</div>
+      <div class="cmd-item">Config</div>
+      <div class="cmd-item" style="color:var(--taste-ink-muted)">Save</div>
+    </div>
+    <div class="foot">
+      <div class="win cnt">
+        <div><span>Time</span><span class="num">30:30:46</span></div>
+        <div><span>Gil</span><span class="num">47957</span></div>
+      </div>
+      <div class="win loc">Upper Plate Terminal</div>
+    </div>
+  </div>
+</template>
+
+<template id="menu-states" data-name="Menu · command list, rest, active, focus and disabled" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 32px/0.92 var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .wrap { padding: 24px 24px 24px 44px; }
+    .win { 
+  background: linear-gradient(153deg, var(--taste-win-tl) 0%, #000068 50%, var(--taste-win-br) 100%);
+  background-clip: border-box;
+  border: 2px solid #eceef2;
+  border-radius: var(--taste-radius);
+  box-shadow:
+    inset 0 0 0 1px #989aa8,
+    inset 0 0 0 2px #44466c,
+    inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a,
+    0 0 0 2px #101016,
+    0 3px 10px rgb(0 0 0 / .75);
+ padding: 8px 14px; }
+    button {
+      position: relative; display: flex; width: 100%; align-items: center; justify-content: space-between;
+      padding: 2px 8px 2px 16px; background: transparent; border: 0; color: var(--taste-ink);
+      font: inherit; text-shadow: inherit; cursor: pointer;
+    }
+    button::before {
+      content: ""; position: absolute; left: -32px; top: 50%; width: 35px; height: 22px; margin-top: -10px;
+      background: var(--taste-cursor) center/contain no-repeat; image-rendering: pixelated; filter: drop-shadow(2px 3px 1px #000); opacity: 0;
+    }
+    button:hover:not(:disabled)::before, button:focus-visible::before, button.is-active::before { opacity: 1; }
+    button:focus-visible, button.is-focus { background: rgb(255 255 255 / .08); outline: 1px solid var(--taste-ink-label); }
+    button:disabled { color: var(--taste-ink-muted); cursor: not-allowed; }
+    .tag { font-size: 16px; color: var(--taste-ink-muted); text-shadow: none; }
+  </style>
+  <div class="wrap">
+    <div class="win">
+      <button type="button">Rest command <span class="tag">rest</span></button>
+      <button type="button" class="is-active">Selected action <span class="tag">active</span></button>
+      <button type="button" class="is-active is-focus">Focused action <span class="tag">focus</span></button>
+      <button type="button" disabled>Locked command <span class="tag">disabled</span></button>
+    </div>
+  </div>
+</template>
+
+<template id="gauges" data-name="Gauges · HP/MP underlines and 3D cylindrical bars" data-w="540">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 28px/1 var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .wrap { padding: 24px; }
+    .win { 
+  background: linear-gradient(153deg, var(--taste-win-tl) 0%, #000068 50%, var(--taste-win-br) 100%);
+  background-clip: border-box;
+  border: 2px solid #eceef2;
+  border-radius: var(--taste-radius);
+  box-shadow:
+    inset 0 0 0 1px #989aa8,
+    inset 0 0 0 2px #44466c,
+    inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a,
+    0 0 0 2px #101016,
+    0 3px 10px rgb(0 0 0 / .75);
+ padding: 14px 18px; display: grid; gap: 12px; }
+    .row { display: grid; grid-template-columns: 112px 1fr 110px; align-items: center; gap: 12px; }
+    .lbl { font-family: var(--taste-pixel); font-size: 14px; font-weight: 700; color: var(--taste-ink-label); }
+    .num { font-family: var(--taste-num); font-size: 12px; text-align: right; transform: scaleY(1.18); }
+    .thin { height: 3px; background: #141638; box-shadow: 0 1px 0 #000; }
+    .box { height: 15px; background: linear-gradient(to bottom, #191923 0%, #312f3a 22%, #524e56 50%, #676362 78%, #6d6d61 100%); border: 2px solid #d4d6e8; border-right-color: #a4a6b0; border-bottom-color: #9698a4; box-shadow: inset 0 1px 0 #14141e, 0 1px 0 #080814; box-sizing: border-box; }
+    .hp { height: 100%; width: 88%; background: linear-gradient(to right, #2444dc, #6088f4 55%, #c4ccff); }
+    .mp { height: 100%; width: 64%; background: linear-gradient(to right, #20cc7c, #5cecb0 55%, #b8fcf4); }
+    .exp { height: 100%; width: 72%; background: linear-gradient(to bottom, #8d4e61 0%, #b07c89 20%, #f0bfc3 48%, #c88481 74%, #b27570 92%, #c9a19f 100%); }
+    .lim { height: 100%; width: 100%; background: linear-gradient(to bottom, #b87c48, #fff0b8 32%, #f0b878 64%, #8c5828); }
+    .atb { height: 100%; width: 100%; background: linear-gradient(to bottom, #9c9452, #ffffd4 32%, #ece29c 64%, #827a3e); }
+  </style>
+  <div class="wrap">
+    <div class="win">
+      <div class="row"><span class="lbl">HP</span><div class="thin"><div class="hp"></div></div><span class="num">2067/2345</span></div>
+      <div class="row"><span class="lbl">MP</span><div class="thin"><div class="mp"></div></div><span class="num">358/559</span></div>
+      <div class="row"><span>EXP</span><div class="box"><div class="exp"></div></div><span class="num">4169p</span></div>
+      <div class="row"><span>Limit</span><div class="box"><div class="lim"></div></div><span class="num">READY</span></div>
+      <div class="row"><span>ATB</span><div class="box"><div class="atb"></div></div><span class="num">100%</span></div>
+    </div>
+  </div>
+</template>
+
+<template id="materia" data-name="Materia · pixel-extracted orbs, linked slots and stars" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 24px/1 var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .wrap { padding: 24px; }
+    .win { 
+  background: linear-gradient(153deg, var(--taste-win-tl) 0%, #000068 50%, var(--taste-win-br) 100%);
+  background-clip: border-box;
+  border: 2px solid #eceef2;
+  border-radius: var(--taste-radius);
+  box-shadow:
+    inset 0 0 0 1px #989aa8,
+    inset 0 0 0 2px #44466c,
+    inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a,
+    0 0 0 2px #101016,
+    0 3px 10px rgb(0 0 0 / .75);
+ padding: 14px 18px; display: grid; gap: 14px; }
+    .bar { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; background: rgb(42 44 68 / .72); border: 1px solid #525474; width: fit-content; }
+    .grp { position: relative; display: inline-flex; width: 53px; height: 24px; background: var(--taste-slot-linked) 0 0 / 53px 24px no-repeat; image-rendering: pixelated; }
+    .slot { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: var(--taste-slot-single) 0 0 / 24px 24px no-repeat; image-rendering: pixelated; }
+    .grp .slot { position: absolute; top: 0; background: none; }
+    .grp .slot:first-child { left: 0; }
+    .grp .slot:last-child { left: 26.5px; }
+    .orb { display: inline-block; width: 16px; height: 16px; background-size: contain; background-repeat: no-repeat; image-rendering: pixelated; }
+    .magic { background-image: var(--taste-orb-magic); }
+    .support { background-image: var(--taste-orb-support); }
+    .cmd { background-image: var(--taste-orb-command); }
+    .ind { background-image: var(--taste-orb-ind); }
+    .summon { background-image: var(--taste-orb-summon); }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .stars { color: #5ce46c; letter-spacing: 2px; font-size: 18px; }
+    .stars i { font-style: normal; opacity: .28; }
+  </style>
+  <div class="wrap">
+    <div class="win">
+      <div class="bar">
+        <span class="grp"><span class="slot"><span class="orb magic"></span></span><span class="slot"><span class="orb support"></span></span></span>
+        <span class="grp"><span class="slot"><span class="orb summon"></span></span><span class="slot"><span class="orb magic"></span></span></span>
+        <span class="slot"><span class="orb ind"></span></span>
+        <span class="slot"><span class="orb cmd"></span></span>
+        <span class="slot"></span>
+      </div>
+      <div class="legend">
+        <span><span class="orb magic"></span>Magic</span>
+        <span><span class="orb support"></span>Support</span>
+        <span><span class="orb cmd"></span>Command</span>
+        <span><span class="orb ind"></span>Independent</span>
+        <span><span class="orb summon"></span>Summon</span>
+        <span class="stars">★★★<i>★</i></span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="motion" data-name="Motion · stepped glove bob and limit shimmer" data-w="480" data-h="210">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font: 32px/0.92 var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .wrap { padding: 24px; }
+    .win { 
+  background: linear-gradient(153deg, var(--taste-win-tl) 0%, #000068 50%, var(--taste-win-br) 100%);
+  background-clip: border-box;
+  border: 2px solid #eceef2;
+  border-radius: var(--taste-radius);
+  box-shadow:
+    inset 0 0 0 1px #989aa8,
+    inset 0 0 0 2px #44466c,
+    inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a,
+    0 0 0 2px #101016,
+    0 3px 10px rgb(0 0 0 / .75);
+ padding: 14px 18px; display: grid; gap: 14px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .hand { width: 35px; height: 22px; background: var(--taste-cursor) center/contain no-repeat; image-rendering: pixelated; filter: drop-shadow(2px 3px 1px #000); transition: transform 180ms steps(2, end); }
+    .on .hand { transform: translateX(-3px); }
+    .bar { height: 13px; width: 200px; border: 2px solid #dcdce2; background: linear-gradient(to bottom, #b87c48, #fff0b8 32%, #f0b878 64%, #8c5828); transition: filter 450ms linear; box-sizing: border-box; }
+    .on .bar { filter: hue-rotate(165deg) brightness(1.2); }
+    @media (prefers-reduced-motion: reduce) { .hand, .bar { transition: none; transform: none; filter: none; } }
+    .pause { position: absolute; right: 16px; bottom: 12px; font: 16px var(--taste-sans); background: none; border: 1px solid #3c3e5e; border-radius: 3px; padding: 2px 8px; color: var(--taste-ink-muted); cursor: pointer; text-shadow: none; }
+    .pause:focus-visible { outline: 2px solid var(--taste-ink-label); outline-offset: 2px; }
+  </style>
+  <div class="wrap">
+    <div class="win demo">
+      <div class="row"><span class="hand"></span><span>Limit Break</span></div>
+      <div class="row"><span style="font-family:var(--taste-pixel);color:var(--taste-ink-label);font-weight:700;font-size:14px">LIMIT</span><div class="bar"></div></div>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const demo = root.querySelector('.demo'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    let on = false, paused = false
+    const tick = () => { if (paused) return; on = !on; demo.classList.toggle('on', on) }
+    const id = setInterval(tick, 650)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<template id="application" data-name="Application · cloud deploy config panel" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 28px/1 var(--taste-sans); text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; }
+    .wrap { padding: 22px; display: grid; gap: 4px; }
+    .win { 
+  background: linear-gradient(153deg, var(--taste-win-tl) 0%, #000068 50%, var(--taste-win-br) 100%);
+  background-clip: border-box;
+  border: 2px solid #eceef2;
+  border-radius: var(--taste-radius);
+  box-shadow:
+    inset 0 0 0 1px #989aa8,
+    inset 0 0 0 2px #44466c,
+    inset 0 0 0 3px #181a48,
+    0 0 0 1px #7e808a,
+    0 0 0 2px #101016,
+    0 3px 10px rgb(0 0 0 / .75);
+ padding: 8px 16px; }
+    .top { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+    .grid { display: grid; gap: 10px; padding: 14px 18px; }
+    .row { display: grid; grid-template-columns: 165px 1fr; align-items: center; gap: 12px; }
+    .lbl { color: var(--taste-ink-label); }
+    .opts { display: flex; gap: 22px; }
+    .muted { color: var(--taste-ink-muted); }
+    .slider { display: flex; align-items: center; gap: 10px; }
+    .track { position: relative; flex: 1; height: 17px; background: rgb(56 58 88 / .74); border: 1px solid rgb(104 106 142 / .65); box-shadow: inset 0 1px 0 rgb(18 20 44 / .65); box-sizing: border-box; }
+    .thumb { position: absolute; left: 68%; top: 50%; width: 12px; height: 17px; transform: translate(-50%, -50%); background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAABu0lEQVR4nJWRTW7bMBCFPw5HomzJjtsC9X1yo/YmvVa7674oWkeLAE5iW4X+LIoFKQfINgQGM/M07/FxZL5++Rbu7+/Z7z9zPp+pqgojgWma8N7jnEMEjscjD/Uj+vTyh6atkecLh8NfttWaEALjOCZCURSICHVd8+v3A7pyGYLncn6kcB7vmzSYZUoII8YYxsHTNif2nz6iIMCMCWCYScdMmJgSPqccp0IQlGBZIkDQhfBah9joklMfCYkbB6P6W+INC3YRSXOCLMwImqSQcqrNDZcFj/2N9q4j8YEYH02CibaSYZYtRHxe8NgzR6Nx6DX8zdF003v7bU5EFTEYiY/z6Q+HuEYTEAtGooBPEWtLhvZDS9d1hLmnHxo2mzKZUhW8V7IsS87zPCdQoFW55W67Q2RkvK44nZ7T9cHD0F+ZrjCOE/+adhHqO8/l0hLmgcm3VOUuec3VIfSIxLVPOFdipEQLd0euG6xdY+2Ol9NT2tKUebrOo2qZrobgc6wUaH048uP7T7q2wciVPFeMQJE7+n7A5at0y+l4YVUG1Moaa9aUq4x1qfh5TJacFgTf4/ICtTnzxlFtP/AfLlHfNih1ksAAAAAASUVORK5CYII=") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; box-shadow: -1px 0 0 rgb(16 18 40 / .65); }
+    .act { position: relative; display: inline-flex; padding: 2px 10px 2px 22px; background: transparent; border: 0; color: var(--taste-ink); font: inherit; text-shadow: inherit; cursor: pointer; }
+    .act::before { content: ""; position: absolute; left: -16px; top: 50%; width: 35px; height: 22px; margin-top: -10px; background: var(--taste-cursor) center/contain no-repeat; image-rendering: pixelated; filter: drop-shadow(2px 3px 1px #000); }
+    .act:focus-visible { outline: 1px solid var(--taste-ink-label); }
+  </style>
+  <div class="wrap">
+    <div class="top">
+      <div class="win">Configure production deployment</div>
+      <div class="win" style="text-align:center;min-width:110px">Deploy</div>
+    </div>
+    <div class="win grid">
+      <div class="row"><span class="lbl">Region</span><div class="opts"><span>us-east</span><span class="muted">eu-west</span><span class="muted">ap-south</span></div></div>
+      <div class="row"><span class="lbl">Rollout</span><div class="opts"><span class="muted">Instant</span><span>Canary</span><span class="muted">Manual</span></div></div>
+      <div class="row"><span class="lbl">Concurrency</span><div class="slider"><span>Low</span><div class="track"><div class="thumb"></div></div><span>Max</span></div></div>
+      <div class="row"><span class="lbl">Action</span><div><button class="act" type="button">Ship Release v2.4</button></div></div>
+    </div>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,1140 @@
+/* @mako-ui/css — Components (Pixel-Exact Sprites) */
+
+/* ---------- Exact PSX Gloved Hand Cursor ---------- */
+@keyframes mako-cursor-bob {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+.mako-cursor {
+  display: inline-block;
+  width: 44px;
+  height: 28px;
+  flex-shrink: 0;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+  pointer-events: none;
+}
+
+.mako-cursor--animated {
+  animation: mako-cursor-bob 0.8s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mako-cursor--animated {
+    animation: none;
+  }
+}
+
+/* ---------- Command List / Menu / Listbox ---------- */
+.mako-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+}
+
+.mako-list--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.mako-list--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--mako-cols, 2), minmax(0, 1fr));
+  gap: 1px 18px;
+}
+
+.mako-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 6px 0 14px;
+  color: var(--mako-ink);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-shadow: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.mako-list-item::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 50%;
+  width: 44px;
+  height: 28px;
+  margin-top: -13px;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mako-list-item:hover:not([data-disabled]):not(:disabled)::before,
+.mako-list-item:focus-visible::before,
+.mako-list-item[data-highlighted]::before,
+.mako-list-item[data-selected]::before {
+  opacity: 1;
+}
+
+.mako-list-item:focus-visible::before,
+.mako-list-item[data-highlighted]::before {
+  animation: mako-cursor-bob 0.8s steps(2, end) infinite;
+}
+
+.mako-list-item:focus-visible,
+.mako-list-item[data-highlighted] {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.mako-list-item[data-disabled],
+.mako-list-item:disabled {
+  color: var(--mako-ink-muted);
+  cursor: not-allowed;
+}
+
+.mako-list-item-qty {
+  margin-left: auto;
+  font-family: var(--mako-font-num);
+  font-size: 13px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transform: scaleY(1.18);
+}
+
+/* ---------- Button ---------- */
+.mako-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 20px;
+  font-family: var(--mako-font);
+  font-size: var(--mako-font-size);
+  line-height: var(--mako-line-height);
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+  background: linear-gradient(
+    153deg,
+    var(--mako-win-tl) 0%,
+    color-mix(in srgb, var(--mako-win-tr) 50%, var(--mako-win-bl)) 50%,
+    var(--mako-win-br) 100%
+  );
+  background-clip: border-box;
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--mako-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.mako-button::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 35px;
+  height: 22px;
+  margin-top: -10px;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mako-button:hover:not(:disabled):not([data-disabled])::before,
+.mako-button:focus-visible::before {
+  opacity: 1;
+}
+
+.mako-button:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 3px;
+}
+
+.mako-button:active:not(:disabled):not([data-disabled]) {
+  transform: translateY(1px);
+}
+
+.mako-button:disabled,
+.mako-button[data-disabled] {
+  color: var(--mako-ink-muted);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.mako-button--ghost {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 2px 8px 2px 20px;
+}
+
+.mako-button--ghost::before {
+  left: -18px;
+}
+
+/* ---------- Gauges (HP/MP razor underline + EXP/Limit/ATB 3D cylindrical bars) ---------- */
+.mako-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mako-gauge--indented .mako-gauge-track--boxed {
+  margin-left: 24px;
+  width: calc(100% - 24px);
+}
+
+.mako-gauge--thin {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: end;
+  gap: 4px;
+}
+
+.mako-gauge-value-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mako-gauge-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mako-gauge-track--thin {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  margin-top: 1px;
+  background: #141638;
+  box-shadow: 0 1px 0 #000000;
+  overflow: hidden;
+}
+
+.mako-gauge-fill--hp {
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--mako-hp-start) 0%,
+    var(--mako-hp-mid) 55%,
+    var(--mako-hp-end) 100%
+  );
+  transition: width 200ms var(--mako-ease);
+}
+
+.mako-gauge-fill--mp {
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--mako-mp-start) 0%,
+    var(--mako-mp-mid) 55%,
+    var(--mako-mp-end) 100%
+  );
+  transition: width 200ms var(--mako-ease);
+}
+
+.mako-gauge-track--boxed {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(
+    to bottom,
+    #191923 0%,
+    #312f3a 22%,
+    #524e56 50%,
+    #676362 78%,
+    #6d6d61 100%
+  );
+  border: 3px solid #e4e6f2;
+  border-right-color: #9e9fae;
+  border-bottom-color: #9092a2;
+  box-shadow:
+    inset 0 1px 0 #14141e,
+    0 0 0 1px #0c0c18;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.mako-gauge-fill--exp {
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #8d4e61 0%,
+    #b07c89 20%,
+    #f0bfc3 48%,
+    #c88481 74%,
+    #b27570 92%,
+    #c9a19f 100%
+  );
+  transition: width 220ms var(--mako-ease);
+}
+
+.mako-gauge-fill--limit {
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #863087 0%,
+    #a44694 18%,
+    #d377c0 36%,
+    #eea1e9 52%,
+    #bd77cf 74%,
+    #b26fbe 90%,
+    #c892c2 100%
+  );
+  transition: width 220ms var(--mako-ease);
+}
+
+@keyframes mako-limit-flash {
+  0%, 100% {
+    background: linear-gradient(
+      to bottom,
+      #863087 0%,
+      #d377c0 32%,
+      #f2a8ee 52%,
+      #bd77cf 78%,
+      #c892c2 100%
+    );
+  }
+  50% {
+    background: linear-gradient(
+      to bottom,
+      #9a5868 0%,
+      #e6a69c 32%,
+      #fae0c4 52%,
+      #d4908c 78%,
+      #cca098 100%
+    );
+  }
+}
+
+.mako-gauge-fill--limit[data-full="true"] {
+  animation: mako-limit-flash 1.4s ease-in-out infinite;
+}
+
+.mako-gauge-fill--atb {
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #4c946c 0%,
+    #c8fce0 32%,
+    #88e0b0 64%,
+    #3c7c58 100%
+  );
+  transition: width 120ms linear;
+}
+
+.mako-gauge-fill--atb[data-full="true"] {
+  background: linear-gradient(
+    to bottom,
+    #9c9452 0%,
+    #ffffd4 32%,
+    #ece29c 64%,
+    #827a3e 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mako-gauge-fill--hp,
+  .mako-gauge-fill--mp,
+  .mako-gauge-fill--exp,
+  .mako-gauge-fill--limit,
+  .mako-gauge-fill--atb {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---------- Pixel-Extracted Materia Orbs & Linked Socket Sprites ---------- */
+.mako-materia-orb {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.mako-materia-orb--magic {
+  background-image: var(--mako-orb-magic-url);
+}
+.mako-materia-orb--support {
+  background-image: var(--mako-orb-support-url);
+}
+.mako-materia-orb--command {
+  background-image: var(--mako-orb-command-url);
+}
+.mako-materia-orb--independent {
+  background-image: var(--mako-orb-independent-url);
+}
+.mako-materia-orb--summon {
+  background-image: var(--mako-orb-summon-url);
+}
+
+.mako-materia-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  background: rgb(42 44 68 / 0.72);
+  border: 1px solid #525474;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.75);
+}
+
+/* Single socket backed by exact slot-single.png (20x20 -> 28x28) */
+.mako-materia-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-image: var(--mako-slot-single-url);
+  background-repeat: no-repeat;
+  background-size: 28px 28px;
+  image-rendering: pixelated;
+}
+
+/* Linked pair backed by exact slot-linked.png (44x20 -> 62x28) */
+.mako-materia-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 62px;
+  height: 28px;
+  background-image: var(--mako-slot-linked-url);
+  background-repeat: no-repeat;
+  background-size: 62px 28px;
+  image-rendering: pixelated;
+}
+
+.mako-materia-group .mako-materia-slot {
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  background-image: none;
+}
+
+.mako-materia-group .mako-materia-slot:first-child {
+  left: 0;
+}
+
+.mako-materia-group .mako-materia-slot:last-child {
+  left: 31px;
+}
+
+.mako-materia-link {
+  display: none;
+}
+
+.mako-stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 18px;
+  line-height: 1;
+  text-shadow: 1.5px 1.5px 0 #000000;
+}
+
+.mako-star--empty {
+  opacity: 0.28;
+  filter: grayscale(0.5);
+}
+
+/* ---------- Tabs ---------- */
+.mako-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mako-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 14px;
+}
+
+.mako-tabs-tab {
+  position: relative;
+  padding: 1px 6px 1px 18px;
+  background: transparent;
+  border: 0;
+  color: var(--mako-ink-muted);
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.mako-tabs-tab[data-selected] {
+  color: var(--mako-ink);
+}
+
+.mako-tabs-tab::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 35px;
+  height: 22px;
+  margin-top: -10px;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mako-tabs-tab[data-selected]::before,
+.mako-tabs-tab:focus-visible::before {
+  opacity: 1;
+}
+
+.mako-tabs-tab:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+/* ---------- Slider (Config Battle Speed / Message Speed) ---------- */
+.mako-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.mako-slider-control {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.mako-slider-track {
+  position: relative;
+  width: 100%;
+  height: 23px;
+  background: rgb(56 58 88 / 0.74);
+  border: 1px solid rgb(104 106 142 / 0.65);
+  box-shadow: inset 0 1px 0 rgb(18 20 44 / 0.65);
+  box-sizing: border-box;
+}
+
+.mako-slider-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: transparent;
+}
+
+/* Exact pixel-extracted slider thumb — proportional to 32px Reactor7 text line */
+.mako-slider-thumb {
+  width: 16px;
+  height: 23px;
+  background-image: var(--mako-slider-thumb-url);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  box-shadow: -1px 0 0 rgb(16 18 40 / 0.65);
+}
+
+.mako-slider-thumb:has(:focus-visible) {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+/* ---------- Switch / Config Toggle ---------- */
+.mako-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  background: transparent;
+  border: 0;
+  padding: 1px 4px;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.mako-switch-option {
+  color: var(--mako-ink-muted);
+}
+
+.mako-switch[data-checked] .mako-switch-option--on,
+.mako-switch[data-unchecked] .mako-switch-option--off {
+  color: var(--mako-ink);
+}
+
+.mako-switch:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+/* ---------- Dialog / Modal ---------- */
+.mako-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+  z-index: 40;
+}
+
+.mako-dialog-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  min-width: 320px;
+  max-width: min(560px, calc(100vw - 32px));
+  transition: opacity 100ms var(--mako-ease), transform 100ms var(--mako-ease);
+}
+
+.mako-dialog-content[data-starting-style],
+.mako-dialog-content[data-ending-style] {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.mako-dialog-title {
+  margin: 0 0 6px;
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--mako-ink-label);
+}
+
+.mako-dialog-body {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+}
+
+/* ---------- Character Card & Stat Table ---------- */
+.mako-character {
+  display: grid;
+  grid-template-columns: 94px 190px 186px;
+  gap: 18px;
+  align-items: center;
+}
+
+.mako-portrait {
+  width: 94px;
+  height: 104px;
+  background: #0c0c18;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.mako-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.mako-stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- Retro Scrollbar ---------- */
+.mako-scroll {
+  overflow-y: auto;
+  scrollbar-color: #a8a8b4 #262652;
+  scrollbar-width: thin;
+}
+
+.mako-scroll::-webkit-scrollbar {
+  width: 11px;
+}
+
+.mako-scroll::-webkit-scrollbar-track {
+  background: #24244e;
+  border-left: 1px solid #3c3e68;
+}
+
+.mako-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #e2e4ec, #8c8e9e);
+  border: 1px solid #f0f2f8;
+}
+
+/* ---------- Banner / Toast ("Received 'Sniper CR' !") ---------- */
+.mako-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 22px;
+  text-align: center;
+}
+
+/* ---------- Button Variants (shadcn-style) ---------- */
+.mako-button--destructive {
+  color: var(--mako-ink-red);
+}
+
+.mako-button--sm {
+  font-size: 24px;
+  padding: 2px 10px 2px 18px;
+}
+
+.mako-button--lg {
+  font-size: 36px;
+  padding: 6px 20px 6px 24px;
+}
+
+/* ---------- Card ---------- */
+.mako-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mako-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mako-card-title {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--mako-ink-label);
+}
+
+.mako-card-description {
+  margin: 0;
+  color: var(--mako-ink-muted);
+}
+
+.mako-card-content {
+  display: grid;
+  gap: 8px;
+}
+
+.mako-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+/* ---------- Badge ---------- */
+.mako-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 2px 10px;
+  font-family: var(--mako-font);
+  font-size: 0.85em;
+  line-height: 1;
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+  background: linear-gradient(153deg, var(--mako-win-tl) 0%, var(--mako-win-br) 100%);
+  border: 2px solid var(--mako-border-light);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-inner),
+    0 0 0 1px var(--mako-border-outer);
+}
+
+.mako-badge--cyan {
+  color: var(--mako-ink-label);
+}
+
+.mako-badge--yellow {
+  color: var(--mako-ink-yellow);
+}
+
+.mako-badge--destructive {
+  color: var(--mako-ink-red);
+}
+
+/* ---------- Alert ---------- */
+.mako-alert {
+  display: grid;
+  gap: 4px;
+  padding: 10px 16px;
+}
+
+.mako-alert-title {
+  margin: 0;
+  font-weight: 400;
+  color: var(--mako-ink-label);
+}
+
+.mako-alert--warning .mako-alert-title {
+  color: var(--mako-ink-yellow);
+}
+
+.mako-alert--destructive .mako-alert-title {
+  color: var(--mako-ink-red);
+}
+
+.mako-alert-description {
+  margin: 0;
+}
+
+/* ---------- Separator (High-contrast double-bevel tiled window seam from gained.png) ---------- */
+.mako-separator {
+  flex-shrink: 0;
+}
+
+.mako-separator[data-orientation="horizontal"],
+.mako-separator:not([data-orientation="vertical"]) {
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(
+    to bottom,
+    #181a48 0%,
+    #44466c 10%,
+    #eceef2 20%,
+    #eceef2 36%,
+    #101016 44%,
+    #101016 56%,
+    #eceef2 64%,
+    #eceef2 80%,
+    #44466c 90%,
+    #181a48 100%
+  );
+}
+
+/* Extend edge-to-edge into parent window frame (just like FF7 tiled panes) */
+.mako-window > .mako-separator[data-orientation="horizontal"],
+.mako-window > .mako-separator:not([data-orientation="vertical"]) {
+  margin-inline: -14px;
+  width: calc(100% + 28px);
+}
+
+.mako-window--compact > .mako-separator[data-orientation="horizontal"],
+.mako-window--compact > .mako-separator:not([data-orientation="vertical"]) {
+  margin-inline: -10px;
+  width: calc(100% + 20px);
+}
+
+.mako-separator[data-orientation="vertical"] {
+  width: 8px;
+  align-self: stretch;
+  background: linear-gradient(
+    to right,
+    #181a48 0%,
+    #44466c 14%,
+    #eceef2 30%,
+    #101016 50%,
+    #eceef2 70%,
+    #44466c 86%,
+    #181a48 100%
+  );
+}
+
+/* ---------- Radio Group (classic FF7 choice list) ---------- */
+.mako-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mako-radio-group[data-orientation="horizontal"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.mako-radio-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 6px 1px 22px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--mako-ink-muted);
+}
+
+.mako-radio-label:has([data-checked]) {
+  color: var(--mako-ink);
+}
+
+.mako-radio-label:has([data-disabled]) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mako-radio {
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 38px;
+  height: 24px;
+  margin-top: -12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  cursor: inherit;
+}
+
+.mako-radio-indicator {
+  display: block;
+  width: 38px;
+  height: 24px;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+}
+
+.mako-radio:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+/* ---------- Checkbox (Materia Socket + Slotted Orb) ---------- */
+.mako-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mako-checkbox-label:has([data-disabled]) {
+  color: var(--mako-ink-muted);
+  cursor: not-allowed;
+}
+
+.mako-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-image: var(--mako-slot-single-url);
+  background-repeat: no-repeat;
+  background-size: 28px 28px;
+  image-rendering: pixelated;
+  cursor: inherit;
+  outline: none;
+}
+
+.mako-checkbox:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+.mako-checkbox-indicator {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background-image: var(--mako-orb-magic-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+/* ---------- Input & Label (Mirrored directly from references/name-entry.jpg) ---------- */
+.mako-field-label {
+  display: inline-block;
+  color: var(--mako-ink-label);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.mako-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2px 2px 8px;
+  font-family: var(--mako-font);
+  font-size: var(--mako-font-size);
+  line-height: var(--mako-line-height);
+  letter-spacing: 0.08em;
+  color: var(--mako-ink);
+  caret-color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+  -webkit-font-smoothing: none;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to right,
+    #6462c4 0 18px,
+    transparent 18px 22px
+  );
+  background-size: 100% 3px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  border: 0;
+  outline: none;
+}
+
+.mako-input::placeholder {
+  color: var(--mako-ink-muted);
+}
+
+.mako-input:focus {
+  background-image: repeating-linear-gradient(
+    to right,
+    #9e9cf8 0 18px,
+    transparent 18px 22px
+  );
+}
+
+.mako-input:disabled {
+  color: var(--mako-ink-muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---------- Select (Floating Item Arrange Popup) ---------- */
+.mako-select-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 190px;
+  padding: 5px 12px;
+  font-family: var(--mako-font);
+  font-size: var(--mako-font-size);
+  line-height: var(--mako-line-height);
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+  -webkit-font-smoothing: none;
+  background: linear-gradient(
+    153deg,
+    var(--mako-win-tl) 0%,
+    color-mix(in srgb, var(--mako-win-tr) 50%, var(--mako-win-bl)) 50%,
+    var(--mako-win-br) 100%
+  );
+  background-clip: border-box;
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--mako-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer);
+  cursor: pointer;
+  outline: none;
+}
+
+.mako-select-trigger:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 3px;
+}
+
+.mako-select-caret {
+  font-size: 0.65em;
+  color: var(--mako-ink-label);
+}
+
+.mako-select-content {
+  z-index: 60;
+  min-width: var(--anchor-width, 190px);
+  padding: 6px 10px 6px 16px;
+  outline: none;
+}
+
+.mako-select-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 1px 8px 1px 16px;
+  color: var(--mako-ink);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.mako-select-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 44px;
+  height: 28px;
+  margin-top: -13px;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mako-select-item[data-highlighted]::before,
+.mako-select-item[data-selected]::before {
+  opacity: 1;
+}
+
+.mako-select-item[data-highlighted] {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.mako-select-item[data-disabled] {
+  color: var(--mako-ink-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mako-dialog-content {
+    transition: none;
+  }
+}

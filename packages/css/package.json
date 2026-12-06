@@ -1,0 +1,25 @@
+{
+  "name": "@materia-ui/css",
+  "version": "0.1.0",
+  "description": "Fan-made CSS that recreates the look of late-90s JRPG menus (Final Fantasy VII style). Framework-free.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist", "README.md", "LICENSE"],
+  "style": "./dist/mako.css",
+  "exports": {
+    ".": "./dist/mako.css",
+    "./mako.css": "./dist/mako.css",
+    "./mako.min.css": "./dist/mako.min.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "keywords": ["css", "ui", "retro", "jrpg", "final-fantasy-vii", "ff7", "game-ui", "psx"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.0"
+  }
+}

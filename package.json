@@ -1,0 +1,12 @@
+{
+  "name": "materia-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" build",
+    "dev": "pnpm --filter playground dev",
+    "test": "pnpm --filter \"./packages/*\" test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  }
+}
