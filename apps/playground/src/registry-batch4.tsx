@@ -44,7 +44,7 @@ function ButtonGroupDemo() {
 function CalendarDemo() {
   const [date, setDate] = React.useState<Date | null>(new Date())
   return (
-    <div style={{ display: 'grid', gap: 12, placeItems: 'center' }}>
+    <div style={{ display: 'grid', gap: 12, placeItems: 'center', width: '100%' }}>
       <Calendar selected={date} onSelect={setDate} />
       <span className="mako-muted">
         Selected:{' '}

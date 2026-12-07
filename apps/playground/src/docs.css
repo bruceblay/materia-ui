@@ -318,6 +318,12 @@ body {
   opacity: 1;
 }
 
+/* Strictly one pointer hand at a time when hovering or focusing another nav item */
+.docs-nav-list:has(.docs-nav-item:hover, .docs-nav-item:focus-visible)
+  .docs-nav-item[data-active="true"]:not(:hover):not(:focus-visible)::before {
+  opacity: 0;
+}
+
 .docs-nav-item:hover,
 .docs-nav-item:focus-visible {
   background: rgb(255 255 255 / 0.08);
