@@ -3,6 +3,15 @@
  */
 
 @font-face {
+  font-family: "Reactor7 Fallback";
+  src: local("Menlo"), local("Consolas"), local("Courier New");
+  size-adjust: 62%;
+  ascent-override: 112%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
   font-family: "Reactor7";
   src: url("./fonts/Reactor7.woff") format("woff");
   font-weight: 400;
@@ -44,7 +53,7 @@
   --mako-radius: 6px;
 
   /* Exact FF7 typography: Reactor7 for menu text + bitmap badges & wide digits */
-  --mako-font: "Reactor7", monospace;
+  --mako-font: "Reactor7", "Reactor7 Fallback", monospace;
   --mako-font-pixel: "Mako Pixel", "Silkscreen", monospace;
   --mako-font-num: "Mako Num", "Press Start 2P", monospace;
   --mako-font-size: 32px;
