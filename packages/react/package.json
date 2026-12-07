@@ -1,6 +1,6 @@
 {
   "name": "@bruceblay/materia-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fan-made React component library recreating 1997 PlayStation Final Fantasy VII menus with accessible keyboard behavior and bundled SFX.",
   "license": "MIT",
   "publishConfig": {
@@ -11,7 +11,7 @@
     "url": "https://github.com/bruceblay/materia-ui.git",
     "directory": "packages/react"
   },
-  "homepage": "https://github.com/bruceblay/materia-ui#readme",
+  "homepage": "https://materia-ui.com",
   "bugs": {
     "url": "https://github.com/bruceblay/materia-ui/issues"
   },
