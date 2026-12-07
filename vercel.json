@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm --filter @bruceblay/materia-ui-css build && pnpm --filter @bruceblay/materia-ui build && pnpm --filter playground build",
-  "outputDirectory": "apps/playground/dist"
+  "buildCommand": "pnpm --filter @bruceblay/materia-ui-css build && pnpm --filter @bruceblay/materia-ui build && pnpm --filter playground build && rm -rf dist && cp -r apps/playground/dist dist",
+  "outputDirectory": "dist"
 }
