@@ -56,7 +56,7 @@ export function TableCell({
         .join(' ')}
       {...rest}
     >
-      {numeric ? <span className="mako-num">{children}</span> : children}
+      {children}
     </td>
   )
 }

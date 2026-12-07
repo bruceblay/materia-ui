@@ -119,14 +119,14 @@ const INVENTORY_COLS: DataTableColumn<InventoryItem>[] = [
     header: 'Gil',
     sortable: true,
     align: 'right',
-    render: (row) => <span className="mako-num">{row.price}</span>,
+    render: (row) => <span>{row.price}</span>,
   },
   {
     key: 'qty',
     header: 'Qty',
     sortable: true,
     align: 'right',
-    render: (row) => <span className="mako-num">{row.qty}</span>,
+    render: (row) => <span>{row.qty}</span>,
   },
 ]
 
@@ -337,7 +337,7 @@ export const BATCH4_DOCS: DocEntry[] = [
     name: 'Button Group',
     category: 'components',
     description:
-      'Flush-joined FF7 bevel button group supporting horizontal and vertical layouts with zero seam gaps.',
+      'Joined horizontal or vertical FF7 bevel button group with shared metallic borders.',
     Preview: ButtonGroupDemo,
     code: `import { Button, ButtonGroup } from '@bruceblay/materia-ui'
 

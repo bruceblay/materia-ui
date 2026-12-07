@@ -32,7 +32,7 @@ export function Checkbox({
       aria-label={children ? undefined : ariaLabel}
       onCheckedChange={(next) => {
         const checkedBool = Boolean(next)
-        playSound(checkedBool ? 'toggleOn' : 'toggleOff')
+        playSound(checkedBool ? 'confirm' : 'cancel')
         onCheckedChange?.(checkedBool)
       }}
       className="mako-checkbox"
