@@ -9,6 +9,8 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background: #000000;
   color: var(--mako-ink);
   font-family: var(--mako-font);
@@ -494,6 +496,8 @@ body {
   color: #e6ebfc;
   text-shadow: none;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .docs-code-line {
