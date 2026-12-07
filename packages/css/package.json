@@ -1,6 +1,6 @@
 {
   "name": "@bruceblay/materia-ui-css",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fan-made CSS that recreates the look of 1997 PlayStation Final Fantasy VII menus. Framework-free.",
   "license": "MIT",
   "publishConfig": {
