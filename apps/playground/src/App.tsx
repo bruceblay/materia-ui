@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import {
   Badge,
   Breadcrumb,
@@ -48,6 +49,18 @@ const THEMES = [
 
 const docsToaster = createToaster<string>()
 
+// Eagerly initialize BGM element so buffering begins immediately on page load.
+const sharedBgm: HTMLAudioElement | null =
+  typeof Audio !== 'undefined'
+    ? (() => {
+        const a = new Audio('/bgm.mp3')
+        a.loop = true
+        a.preload = 'auto'
+        a.volume = 0.24
+        return a
+      })()
+    : null
+
 function DocsShell() {
   const { enabled: sfxEnabled, setEnabled: setSfxEnabled, play } = useSound()
 
@@ -64,91 +77,24 @@ function DocsShell() {
   const [activeId, setActiveId] = React.useState(initialId)
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
   const [theme, setTheme] = React.useState<string>('classic')
-  const [bgmEnabled, setBgmEnabled] = React.useState(true)
-  const bgmRef = React.useRef<HTMLAudioElement | null>(null)
-  const bgmEnabledRef = React.useRef(true)
+  const [bgmEnabled, setBgmEnabled] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState('')
 
-  const startBgm = React.useCallback((): Promise<boolean> => {
-    if (!bgmEnabledRef.current) return Promise.resolve(false)
-    if (!bgmRef.current) {
-      const audio = new Audio('/bgm.mp3')
-      audio.loop = true
-      audio.preload = 'auto'
-      audio.volume = 0.05
-      bgmRef.current = audio
+  React.useEffect(() => {
+    return () => {
+      sharedBgm?.pause()
     }
-    const audio = bgmRef.current
-    if (!audio.paused) return Promise.resolve(true)
-    return audio
-      .play()
-      .then(() => {
-        // Gentle ~700ms fade-in to 0.24 so menu SFX stay crisp on top
-        const target = 0.24
-        const step = 0.025
-        const id = window.setInterval(() => {
-          if (!bgmEnabledRef.current || audio.paused) {
-            window.clearInterval(id)
-            return
-          }
-          if (audio.volume + step >= target) {
-            audio.volume = target
-            window.clearInterval(id)
-          } else {
-            audio.volume = Math.min(target, audio.volume + step)
-          }
-        }, 70)
-        return true
-      })
-      .catch(() => false)
   }, [])
 
-  React.useEffect(() => {
-    const removeUnlock = () => {
-      window.removeEventListener('click', unlock, true)
-      window.removeEventListener('pointerdown', unlock, true)
-      window.removeEventListener('keydown', unlock, true)
-    }
-
-    const unlock = (e: Event) => {
-      if (!bgmEnabledRef.current) {
-        removeUnlock()
-        return
-      }
-      const target = e.target
-      if (
-        target instanceof Element &&
-        target.closest('[aria-label="Music"]')
-      ) {
-        return
-      }
-      startBgm().then((started) => {
-        if (started) removeUnlock()
-      })
-    }
-
-    startBgm().then((started) => {
-      if (!started) {
-        window.addEventListener('click', unlock, true)
-        window.addEventListener('pointerdown', unlock, true)
-        window.addEventListener('keydown', unlock, true)
-      }
-    })
-
-    return () => {
-      removeUnlock()
-      bgmRef.current?.pause()
-    }
-  }, [startBgm])
-
   const toggleBgm = (next: boolean) => {
-    bgmEnabledRef.current = next
     setBgmEnabled(next)
+    if (!sharedBgm) return
     if (next) {
-      startBgm()
+      sharedBgm.volume = 0.24
+      sharedBgm.play().catch(() => setBgmEnabled(false))
     } else {
-      bgmRef.current?.pause()
+      sharedBgm.pause()
     }
   }
 
@@ -459,6 +405,7 @@ export function App() {
   return (
     <SoundProvider defaultEnabled>
       <DocsShell />
+      <Analytics />
     </SoundProvider>
   )
 }

@@ -17,7 +17,7 @@ export interface SoundProviderProps {
   /** Uncontrolled initial enabled state (default: true). */
   defaultEnabled?: boolean
   onEnabledChange?: (enabled: boolean) => void
-  /** Master volume from 0 to 1 (default: 0.55). */
+  /** Master volume from 0 to 1 (default: 0.38). */
   volume?: number
   /** Play FF7 cursor blip automatically on hover/focus of interactive Materia UI items (default: true). */
   autoCursorSound?: boolean
@@ -27,7 +27,7 @@ export interface SoundProviderProps {
 const NOOP_CONTEXT: SoundContextValue = {
   enabled: false,
   setEnabled: () => {},
-  volume: 0.55,
+  volume: 0.38,
   setVolume: () => {},
   play: () => {},
 }
@@ -131,7 +131,7 @@ export function SoundProvider({
   enabled: controlledEnabled,
   defaultEnabled = true,
   onEnabledChange,
-  volume: initialVolume = 0.55,
+  volume: initialVolume = 0.38,
   autoCursorSound = true,
   children,
 }: SoundProviderProps) {
@@ -188,7 +188,12 @@ export function SoundProvider({
     const ctx = getAudioContext()
     if (!ctx) return
 
+    // Never queue hover cursor blips into a suspended AudioContext
+    // (otherwise Chrome/Safari fires all queued blips at once on first click at 10x volume).
+    if (ctx.state !== 'running' && sound === 'cursor') return
+
     const playBuffer = (buf: AudioBuffer) => {
+      if (ctx.state !== 'running') return
       try {
         const src = ctx.createBufferSource()
         const gain = ctx.createGain()
@@ -198,37 +203,64 @@ export function SoundProvider({
         gain.connect(ctx.destination)
         src.start(0)
       } catch {
-        // Ignore playback errors (e.g. autoplay blocked prior to gesture)
+        // Ignore playback errors
       }
     }
 
-    const cached = bufferCache.get(sound)
-    if (cached) {
-      playBuffer(cached)
+    const trigger = () => {
+      const cached = bufferCache.get(sound)
+      if (cached) {
+        playBuffer(cached)
+      } else {
+        loadBuffer(ctx, sound).then((buf) => {
+          if (buf && enabledRef.current) playBuffer(buf)
+        })
+      }
+    }
+
+    if (ctx.state === 'suspended') {
+      ctx
+        .resume()
+        .then(() => {
+          if (enabledRef.current) trigger()
+        })
+        .catch(() => {})
     } else {
-      loadBuffer(ctx, sound).then((buf) => {
-        if (buf && enabledRef.current) playBuffer(buf)
-      })
+      trigger()
     }
   }, [])
 
-  // Pre-warm audio buffers after first user gesture for zero-latency playback.
+  // Pre-decode all 9 MP3 buffers immediately on mount so playback is 0ms instant once unlocked,
+  // and resume AudioContext on the first user gesture.
   React.useEffect(() => {
     if (!enabled) return
-    const warm = () => {
-      const ctx = getAudioContext()
-      if (!ctx) return
+    const ctx = getAudioContext()
+    if (ctx) {
       ;(Object.keys(SOUND_MP3_BASE64) as SoundName[]).forEach((name) => {
         loadBuffer(ctx, name)
       })
-      window.removeEventListener('pointerdown', warm, true)
-      window.removeEventListener('keydown', warm, true)
     }
-    window.addEventListener('pointerdown', warm, true)
-    window.addEventListener('keydown', warm, true)
+
+    const unlock = () => {
+      const c = getAudioContext()
+      if (!c) return
+      c.resume()
+        .then(() => {
+          if (c.state === 'running') {
+            window.removeEventListener('click', unlock, true)
+            window.removeEventListener('pointerdown', unlock, true)
+            window.removeEventListener('keydown', unlock, true)
+          }
+        })
+        .catch(() => {})
+    }
+    window.addEventListener('click', unlock, true)
+    window.addEventListener('pointerdown', unlock, true)
+    window.addEventListener('keydown', unlock, true)
     return () => {
-      window.removeEventListener('pointerdown', warm, true)
-      window.removeEventListener('keydown', warm, true)
+      window.removeEventListener('click', unlock, true)
+      window.removeEventListener('pointerdown', unlock, true)
+      window.removeEventListener('keydown', unlock, true)
     }
   }, [enabled])
 
