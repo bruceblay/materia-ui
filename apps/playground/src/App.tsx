@@ -34,18 +34,38 @@ import {
 } from '@bruceblay/materia-ui'
 import { DOCS } from './registry'
 import { CodeBlock } from './code-block'
+import {
+  THEME_PRESETS,
+  WindowColorDialog,
+  rgbToHex,
+  type CornerColors,
+} from './window-color-dialog'
 import './docs.css'
 
 const GITHUB_URL = 'https://github.com/bruceblay/materia-ui'
+const STORAGE_KEY = 'materia-ui:window-corners'
 
-const THEMES = [
-  { id: 'classic', label: 'Classic Blue' },
-  { id: 'mako', label: 'Mako Green' },
-  { id: 'crimson', label: 'Shinra Crimson' },
-  { id: 'amethyst', label: 'Midgar Purple' },
-  { id: 'midnight', label: 'Midnight Dark' },
-  { id: 'gold', label: 'Gold Saucer' },
-] as const
+function loadSavedCorners(): { themeId: string; corners: CornerColors } {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw) as CornerColors
+      if (parsed?.tl && parsed?.tr && parsed?.bl && parsed?.br) {
+        const matched = THEME_PRESETS.find(
+          (p) =>
+            rgbToHex(p.corners.tl) === rgbToHex(parsed.tl) &&
+            rgbToHex(p.corners.tr) === rgbToHex(parsed.tr) &&
+            rgbToHex(p.corners.bl) === rgbToHex(parsed.bl) &&
+            rgbToHex(p.corners.br) === rgbToHex(parsed.br),
+        )
+        return { themeId: matched ? matched.id : 'custom', corners: parsed }
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return { themeId: 'classic', corners: THEME_PRESETS[0].corners }
+}
 
 const docsToaster = createToaster<string>()
 
@@ -76,7 +96,10 @@ function DocsShell() {
 
   const [activeId, setActiveId] = React.useState(initialId)
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
-  const [theme, setTheme] = React.useState<string>('classic')
+  const initialColors = React.useMemo(() => loadSavedCorners(), [])
+  const [theme, setTheme] = React.useState<string>(initialColors.themeId)
+  const [corners, setCorners] = React.useState<CornerColors>(initialColors.corners)
+  const [colorOpen, setColorOpen] = React.useState(false)
   const [bgmEnabled, setBgmEnabled] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState('')
@@ -107,14 +130,32 @@ function DocsShell() {
   const nextEntry =
     activeIndex < components.length - 1 ? components[activeIndex + 1] : null
 
-  // Apply selected FF7 Window Color theme on <html>
+  // Apply 4-corner FF7 Window Color variables live on <html>
   React.useEffect(() => {
-    if (theme === 'classic') {
-      delete document.documentElement.dataset.makoTheme
-    } else {
-      document.documentElement.dataset.makoTheme = theme
+    const root = document.documentElement
+    delete root.dataset.makoTheme
+    root.style.setProperty('--mako-win-tl', rgbToHex(corners.tl))
+    root.style.setProperty('--mako-win-tr', rgbToHex(corners.tr))
+    root.style.setProperty('--mako-win-bl', rgbToHex(corners.bl))
+    root.style.setProperty('--mako-win-br', rgbToHex(corners.br))
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(corners))
+    } catch {
+      // Ignore storage errors
     }
-  }, [theme])
+  }, [corners])
+
+  const selectThemePreset = (nextId: string) => {
+    if (nextId === 'custom') {
+      setColorOpen(true)
+      return
+    }
+    const preset = THEME_PRESETS.find((p) => p.id === nextId)
+    if (preset) {
+      setTheme(preset.id)
+      setCorners(preset.corners)
+    }
+  }
 
   // Global Cmd/Ctrl+K shortcut for documentation search
   React.useEffect(() => {
@@ -175,23 +216,34 @@ function DocsShell() {
             <span className="docs-kbd-hint">⌘K</span>
           </Button>
 
-          <Select
-            value={theme}
-            onValueChange={(next) => {
-              if (next) setTheme(next)
-            }}
-          >
-            <SelectTrigger aria-label="Window color theme" className="docs-theme-select">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {THEMES.map((t) => (
-                <SelectItem key={t.id} value={t.id}>
-                  {t.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <div className="docs-theme-cluster">
+            <Select
+              value={theme}
+              onValueChange={(next) => {
+                if (next) selectThemePreset(next)
+              }}
+            >
+              <SelectTrigger aria-label="Window color theme" className="docs-theme-select">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {THEME_PRESETS.map((t) => (
+                  <SelectItem key={t.id} value={t.id}>
+                    {t.label}
+                  </SelectItem>
+                ))}
+                <SelectItem value="custom">Custom Corners...</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <button
+              type="button"
+              className="mako-window docs-color-swatch"
+              aria-label="Customize 4 corner window colors"
+              title="Customize 4-corner Window Color (FF7 Config)"
+              onClick={() => setColorOpen(true)}
+            />
+          </div>
 
           <div className="docs-audio-group" role="group" aria-label="Audio controls">
             <div className="docs-audio-item">
@@ -395,6 +447,21 @@ function DocsShell() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <WindowColorDialog
+        open={colorOpen}
+        onOpenChange={setColorOpen}
+        corners={corners}
+        onChangeCorners={(next) => {
+          setTheme('custom')
+          setCorners(next)
+        }}
+        onReset={() => {
+          setTheme('classic')
+          setCorners(THEME_PRESETS[0].corners)
+        }}
+        onCopyCss={(css) => copyText(css, 'Window Color CSS')}
+      />
 
       <Toaster toaster={docsToaster} />
     </div>

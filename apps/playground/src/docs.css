@@ -66,10 +66,137 @@ body {
   margin-left: 10px;
 }
 
+.docs-theme-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .docs-theme-select {
   min-width: 204px;
   height: 40px;
   padding: 2px 12px;
+}
+
+/* Mini FF7 Config -> Window Color preview box */
+.docs-color-swatch {
+  width: 58px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.docs-color-swatch:focus-visible {
+  outline: 2px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+/* Window Color 4-corner RGB Dialog */
+.docs-color-editor {
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.docs-color-preview-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 6px 24px;
+}
+
+.docs-color-preview {
+  position: relative;
+  width: 240px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.docs-color-preview-label {
+  color: var(--mako-ink);
+  pointer-events: none;
+  user-select: none;
+}
+
+.docs-corner-btn {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.docs-corner-btn--tl { top: -8px; left: -8px; }
+.docs-corner-btn--tr { top: -8px; right: -8px; }
+.docs-corner-btn--bl { bottom: -8px; left: -8px; }
+.docs-corner-btn--br { bottom: -8px; right: -8px; }
+
+.docs-corner-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #eceef2;
+  box-shadow: 0 0 0 1px #101016, 2px 2px 0 rgb(0 0 0 / 0.8);
+}
+
+.docs-corner-btn[data-active="true"] .docs-corner-dot {
+  border-color: var(--mako-ink-yellow);
+  transform: scale(1.18);
+}
+
+.docs-corner-btn[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 38px;
+  height: 24px;
+  margin-top: -12px;
+  background-image: var(--mako-cursor-url);
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+  pointer-events: none;
+}
+
+.docs-rgb-sliders {
+  display: grid;
+  gap: 10px;
+}
+
+.docs-rgb-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+}
+
+.docs-rgb-label {
+  font-family: var(--mako-font-label);
+  font-size: 14px;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.docs-rgb-val {
+  text-align: right;
+}
+
+.docs-color-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 4px;
 }
 
 .docs-github-link {

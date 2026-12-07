@@ -21,12 +21,12 @@
   color: var(--mako-ink);
   text-shadow: var(--mako-text-shadow);
   -webkit-font-smoothing: none;
-  background: linear-gradient(
-    153deg,
-    var(--mako-win-tl) 0%,
-    color-mix(in srgb, var(--mako-win-tr) 50%, var(--mako-win-bl)) 50%,
-    var(--mako-win-br) 100%
-  );
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--mako-win-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--mako-win-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--mako-win-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--mako-win-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--mako-win-tl), var(--mako-win-br));
   background-clip: border-box;
   border: 2px solid var(--mako-border-light);
   border-radius: var(--mako-radius);
