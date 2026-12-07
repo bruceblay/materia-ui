@@ -64,8 +64,31 @@ function DocsShell() {
   const [activeId, setActiveId] = React.useState(initialId)
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
   const [theme, setTheme] = React.useState<string>('classic')
+  const [bgmEnabled, setBgmEnabled] = React.useState(false)
+  const bgmRef = React.useRef<HTMLAudioElement | null>(null)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState('')
+
+  React.useEffect(() => {
+    return () => {
+      bgmRef.current?.pause()
+    }
+  }, [])
+
+  const toggleBgm = (next: boolean) => {
+    setBgmEnabled(next)
+    if (!bgmRef.current) {
+      const audio = new Audio('/bgm.mp3')
+      audio.loop = true
+      audio.volume = 0.28
+      bgmRef.current = audio
+    }
+    if (next) {
+      bgmRef.current.play().catch(() => setBgmEnabled(false))
+    } else {
+      bgmRef.current.pause()
+    }
+  }
 
   const activeIndex = Math.max(
     0,
@@ -161,6 +184,14 @@ function DocsShell() {
               ))}
             </SelectContent>
           </Select>
+
+          <Switch
+            aria-label="Background music"
+            offLabel="No BGM"
+            onLabel="BGM"
+            checked={bgmEnabled}
+            onCheckedChange={toggleBgm}
+          />
 
           <Switch
             aria-label="Sound effects"
