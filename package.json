@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@11.10.0",
   "scripts": {
-    "build": "pnpm --filter \"./packages/*\" build",
+    "build": "pnpm --filter @bruceblay/materia-ui-css build && pnpm --filter @bruceblay/materia-ui build",
     "dev": "pnpm --filter playground dev",
     "test": "pnpm --filter \"./packages/*\" test",
     "typecheck": "pnpm -r --if-present typecheck"
