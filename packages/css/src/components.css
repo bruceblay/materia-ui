@@ -1,4 +1,4 @@
-/* @mako-ui/css — Components (Pixel-Exact Sprites) */
+/* @bruceblay/materia-ui-css: Components (Pixel-Exact Sprites) */
 
 /* ---------- Exact PSX Gloved Hand Cursor ---------- */
 @keyframes mako-cursor-bob {
@@ -595,7 +595,7 @@
   background: transparent;
 }
 
-/* Exact pixel-extracted slider thumb — proportional to 32px Reactor7 text line */
+/* Exact pixel-extracted slider thumb, proportional to 32px Reactor7 text line */
 .mako-slider-thumb {
   width: 16px;
   height: 23px;

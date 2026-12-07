@@ -1,4 +1,4 @@
-/* materia-ui documentation site — dogfooded with @materia-ui/react & @materia-ui/css */
+/* materia-ui documentation site, dogfooded with @bruceblay/materia-ui */
 * {
   box-sizing: border-box;
 }
@@ -98,7 +98,7 @@ body {
   user-select: none;
 }
 
-/* Main two-column layout — zero gap between FF7 windows */
+/* Main two-column layout with zero gap between FF7 windows */
 .docs-body {
   display: grid;
   grid-template-columns: 248px 1fr;

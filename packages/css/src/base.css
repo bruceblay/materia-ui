@@ -1,4 +1,4 @@
-/* @mako-ui/css — Base & Full-Bleed Cylindrical Silver Bevel Window */
+/* @bruceblay/materia-ui-css: Base & Full-Bleed Cylindrical Silver Bevel Window */
 
 .mako-root {
   background-color: var(--mako-ground);
@@ -11,7 +11,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Classic FF7 4-corner gradient window — background fills 100% of box right into the silver bevel */
+/* Classic FF7 4-corner gradient window: background fills 100% of box right into the silver bevel */
 .mako-window {
   position: relative;
   box-sizing: border-box;

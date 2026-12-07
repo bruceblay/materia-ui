@@ -450,7 +450,7 @@ function InputOTPDemo() {
             value={code}
             onValueChange={(next) => {
               setCode(next)
-              if (next.length < 6) setStatus(`Entered: ${next || '—'}`)
+              if (next.length < 6) setStatus(`Entered: ${next || '-'}`)
             }}
             onComplete={(done) => setStatus(`Override accepted: ${done}`)}
             aria-label="Reactor Override Code"
