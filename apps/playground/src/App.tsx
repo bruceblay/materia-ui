@@ -15,6 +15,10 @@ import {
   DialogContent,
   DialogDescription,
   DialogTitle,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
   Input,
   Select,
   SelectContent,
@@ -100,6 +104,7 @@ function DocsShell() {
   const [theme, setTheme] = React.useState<string>(initialColors.themeId)
   const [corners, setCorners] = React.useState<CornerColors>(initialColors.corners)
   const [colorOpen, setColorOpen] = React.useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
   const [bgmEnabled, setBgmEnabled] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState('')
@@ -200,11 +205,66 @@ function DocsShell() {
     <div className="docs-shell">
       <Window compact role="banner" className="docs-header">
         <div className="docs-brand">
+          <Button
+            className="docs-mobile-only docs-menu-btn"
+            aria-label="Open navigation menu"
+            onClick={() => setMobileMenuOpen(true)}
+          >
+            <svg
+              viewBox="0 0 12 10"
+              width="14"
+              height="12"
+              shapeRendering="crispEdges"
+              aria-hidden="true"
+              style={{ filter: 'drop-shadow(2px 2px 0 #000)', flexShrink: 0 }}
+            >
+              <rect x="0" y="0" width="12" height="2" fill="currentColor" />
+              <rect x="0" y="4" width="12" height="2" fill="currentColor" />
+              <rect x="0" y="8" width="12" height="2" fill="currentColor" />
+            </svg>
+            <span>Menu</span>
+          </Button>
           <span className="docs-brand-name">materia-ui</span>
-          <Badge variant="cyan">{components.length} components</Badge>
+          <Badge variant="cyan" className="docs-desktop-only">
+            {components.length} components
+          </Badge>
         </div>
 
-        <div className="docs-header-controls">
+        {/* Mobile quick actions (single compact row) */}
+        <div className="docs-mobile-only docs-mobile-actions">
+          <Button
+            className="docs-mobile-search-btn"
+            aria-label="Search documentation"
+            onClick={() => {
+              setSearchQuery('')
+              setSearchOpen(true)
+            }}
+          >
+            <svg
+              viewBox="0 0 14 14"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+              style={{ filter: 'drop-shadow(2px 2px 0 #000)', flexShrink: 0 }}
+            >
+              <circle cx="6" cy="6" r="4" />
+              <line x1="9.2" y1="9.2" x2="13" y2="13" />
+            </svg>
+          </Button>
+          <button
+            type="button"
+            className="mako-window docs-color-swatch"
+            aria-label="Customize 4 corner window colors"
+            title="Customize 4-corner Window Color"
+            onClick={() => setColorOpen(true)}
+          />
+        </div>
+
+        {/* Desktop full header controls */}
+        <div className="docs-header-controls docs-desktop-only">
           <Button
             className="docs-search-btn"
             onClick={() => {
@@ -447,6 +507,107 @@ function DocsShell() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Mobile Navigation Drawer */}
+      <Drawer
+        side="left"
+        open={mobileMenuOpen}
+        onOpenChange={setMobileMenuOpen}
+      >
+        <DrawerContent frameless className="docs-mobile-drawer">
+          <Window compact className="docs-mobile-drawer-head">
+            <div className="docs-mobile-drawer-top">
+              <DrawerTitle>materia-ui</DrawerTitle>
+              <DrawerClose>Close</DrawerClose>
+            </div>
+
+            <div className="docs-mobile-drawer-settings">
+              <div className="docs-mobile-setting-row">
+                <span className="docs-audio-label">Theme</span>
+                <Select
+                  value={theme}
+                  onValueChange={(next) => {
+                    if (next) {
+                      if (next === 'custom') setMobileMenuOpen(false)
+                      selectThemePreset(next)
+                    }
+                  }}
+                >
+                  <SelectTrigger
+                    aria-label="Window color theme"
+                    className="docs-mobile-theme-select"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {THEME_PRESETS.map((t) => (
+                      <SelectItem key={t.id} value={t.id}>
+                        {t.label}
+                      </SelectItem>
+                    ))}
+                    <SelectItem value="custom">Custom Corners...</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="docs-mobile-audio-row">
+                <div className="docs-audio-item">
+                  <span className="docs-audio-label">Music</span>
+                  <Switch
+                    aria-label="Music"
+                    offLabel="Off"
+                    onLabel="On"
+                    checked={bgmEnabled}
+                    onCheckedChange={toggleBgm}
+                  />
+                </div>
+                <div className="docs-audio-item">
+                  <span className="docs-audio-label">SFX</span>
+                  <Switch
+                    aria-label="Sound effects"
+                    offLabel="Off"
+                    onLabel="On"
+                    checked={sfxEnabled}
+                    onCheckedChange={setSfxEnabled}
+                  />
+                </div>
+              </div>
+
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mako-button docs-mobile-github"
+              >
+                GitHub Repo
+              </a>
+            </div>
+          </Window>
+
+          <Window className="docs-mobile-drawer-body">
+            <div className="docs-nav-heading">Components</div>
+            <nav className="docs-nav-list">
+              {components.map((item) => {
+                const isActive = item.id === entry.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="docs-nav-item"
+                    data-active={isActive ? 'true' : undefined}
+                    onClick={() => {
+                      selectEntry(item.id)
+                      setMobileMenuOpen(false)
+                    }}
+                  >
+                    {item.name}
+                  </button>
+                )
+              })}
+            </nav>
+          </Window>
+        </DrawerContent>
+      </Drawer>
 
       <WindowColorDialog
         open={colorOpen}

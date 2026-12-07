@@ -68,7 +68,7 @@ export function Chart({
                     aria-valuemax={barMax}
                     className={`mako-chart-bar mako-chart-fill--${variant}`}
                     data-full={isFull ? 'true' : undefined}
-                    style={{ height: `${Math.round((pct / 100) * (height - 34))}px` }}
+                    style={{ height: `${Math.round((pct / 100) * (height - 52))}px` }}
                   />
                 </div>
               )
