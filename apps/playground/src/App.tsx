@@ -185,21 +185,28 @@ function DocsShell() {
             </SelectContent>
           </Select>
 
-          <Switch
-            aria-label="Background music"
-            offLabel="No BGM"
-            onLabel="BGM"
-            checked={bgmEnabled}
-            onCheckedChange={toggleBgm}
-          />
-
-          <Switch
-            aria-label="Sound effects"
-            offLabel="Mute"
-            onLabel="SFX"
-            checked={sfxEnabled}
-            onCheckedChange={setSfxEnabled}
-          />
+          <div className="docs-audio-group" role="group" aria-label="Audio controls">
+            <div className="docs-audio-item">
+              <span className="docs-audio-label">Music</span>
+              <Switch
+                aria-label="Music"
+                offLabel="Off"
+                onLabel="On"
+                checked={bgmEnabled}
+                onCheckedChange={toggleBgm}
+              />
+            </div>
+            <div className="docs-audio-item">
+              <span className="docs-audio-label">SFX</span>
+              <Switch
+                aria-label="Sound effects"
+                offLabel="Off"
+                onLabel="On"
+                checked={sfxEnabled}
+                onCheckedChange={setSfxEnabled}
+              />
+            </div>
+          </div>
 
           <a
             href={GITHUB_URL}

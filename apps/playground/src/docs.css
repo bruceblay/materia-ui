@@ -78,6 +78,26 @@ body {
   text-decoration: none;
 }
 
+.docs-audio-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  border-left: 2px solid rgb(236 238 242 / 0.25);
+  border-right: 2px solid rgb(236 238 242 / 0.25);
+}
+
+.docs-audio-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-audio-label {
+  color: var(--mako-ink-label);
+  user-select: none;
+}
+
 /* Main two-column layout — zero gap between FF7 windows */
 .docs-body {
   display: grid;
