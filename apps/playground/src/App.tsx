@@ -70,22 +70,23 @@ function DocsShell() {
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState('')
 
-  const startBgm = React.useCallback(() => {
-    if (!bgmEnabledRef.current) return
+  const startBgm = React.useCallback((): Promise<boolean> => {
+    if (!bgmEnabledRef.current) return Promise.resolve(false)
     if (!bgmRef.current) {
       const audio = new Audio('/bgm.mp3')
       audio.loop = true
-      audio.volume = 0
+      audio.preload = 'auto'
+      audio.volume = 0.05
       bgmRef.current = audio
     }
     const audio = bgmRef.current
-    if (!audio.paused) return
-    audio
+    if (!audio.paused) return Promise.resolve(true)
+    return audio
       .play()
       .then(() => {
-        // Gentle ~800ms fade-in to 0.22 so menu SFX stay crisp on top
-        const target = 0.22
-        const step = 0.02
+        // Gentle ~700ms fade-in to 0.24 so menu SFX stay crisp on top
+        const target = 0.24
+        const step = 0.025
         const id = window.setInterval(() => {
           if (!bgmEnabledRef.current || audio.paused) {
             window.clearInterval(id)
@@ -98,16 +99,23 @@ function DocsShell() {
             audio.volume = Math.min(target, audio.volume + step)
           }
         }, 70)
+        return true
       })
-      .catch(() => {
-        // Autoplay blocked — will start cleanly on first user gesture
-      })
+      .catch(() => false)
   }, [])
 
   React.useEffect(() => {
-    startBgm()
+    const removeUnlock = () => {
+      window.removeEventListener('click', unlock, true)
+      window.removeEventListener('pointerdown', unlock, true)
+      window.removeEventListener('keydown', unlock, true)
+    }
+
     const unlock = (e: Event) => {
-      if (!bgmEnabledRef.current) return
+      if (!bgmEnabledRef.current) {
+        removeUnlock()
+        return
+      }
       const target = e.target
       if (
         target instanceof Element &&
@@ -115,15 +123,21 @@ function DocsShell() {
       ) {
         return
       }
-      startBgm()
-      window.removeEventListener('pointerdown', unlock, true)
-      window.removeEventListener('keydown', unlock, true)
+      startBgm().then((started) => {
+        if (started) removeUnlock()
+      })
     }
-    window.addEventListener('pointerdown', unlock, true)
-    window.addEventListener('keydown', unlock, true)
+
+    startBgm().then((started) => {
+      if (!started) {
+        window.addEventListener('click', unlock, true)
+        window.addEventListener('pointerdown', unlock, true)
+        window.addEventListener('keydown', unlock, true)
+      }
+    })
+
     return () => {
-      window.removeEventListener('pointerdown', unlock, true)
-      window.removeEventListener('keydown', unlock, true)
+      removeUnlock()
       bgmRef.current?.pause()
     }
   }, [startBgm])
