@@ -278,6 +278,10 @@ export function SoundProvider({
     let lastTarget: Element | null = null
 
     const handlePointerOver = (e: Event) => {
+      // Ignore synthetic pointerover fired on touchscreens right before tap (prevents double SFX on mobile).
+      if (typeof PointerEvent !== 'undefined' && e instanceof PointerEvent && e.pointerType !== 'mouse') {
+        return
+      }
       const target = e.target
       if (!(target instanceof Element)) return
       const match = target.closest(CURSOR_SELECTOR)
