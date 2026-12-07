@@ -17,6 +17,7 @@
   },
   "type": "module",
   "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/mako.css",
   "style": "./dist/mako.css",
   "exports": {
     ".": "./dist/mako.css",

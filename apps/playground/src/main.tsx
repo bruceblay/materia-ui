@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { createRoot } from 'react-dom/client'
-import '@bruceblay/materia-ui-css'
+import '@bruceblay/materia-ui/styles.css'
 import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(
