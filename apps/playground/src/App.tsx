@@ -69,13 +69,13 @@ function loadSavedCorners(): { themeId: string; corners: CornerColors } {
 
 const docsToaster = createToaster<string>()
 
-// Eagerly initialize BGM element so buffering begins immediately on page load.
+// Lazily buffered BGM element (preload='none' so initial font/CSS load is never delayed).
 const sharedBgm: HTMLAudioElement | null =
   typeof Audio !== 'undefined'
     ? (() => {
         const a = new Audio('/bgm.mp3')
         a.loop = true
-        a.preload = 'auto'
+        a.preload = 'none'
         a.volume = 0.24
         return a
       })()

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#000;color:#f0f0f4">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,26 @@
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="audio" href="/bgm.mp3" type="audio/mpeg" />
+    <script>
+      try {
+        var raw = localStorage.getItem('materia-ui:window-corners');
+        if (raw) {
+          var c = JSON.parse(raw);
+          var hex = function (o) {
+            return '#' + [o.r, o.g, o.b].map(function (n) {
+              return Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+            }).join('');
+          };
+          var s = document.documentElement.style;
+          if (c && c.tl && c.tr && c.bl && c.br) {
+            s.setProperty('--mako-win-tl', hex(c.tl));
+            s.setProperty('--mako-win-tr', hex(c.tr));
+            s.setProperty('--mako-win-bl', hex(c.bl));
+            s.setProperty('--mako-win-br', hex(c.br));
+          }
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -38,7 +57,7 @@
     />
     <meta name="twitter:image" content="https://materia-ui.com/og.png" />
   </head>
-  <body style="margin:0;min-height:100vh">
+  <body style="margin:0;min-height:100vh;background:#000;color:#f0f0f4">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
