@@ -1,0 +1,262 @@
+import * as React from 'react'
+import { SOUND_MP3_BASE64, type SoundName } from './sound-data'
+
+export type { SoundName }
+
+export interface SoundContextValue {
+  enabled: boolean
+  setEnabled: (enabled: boolean) => void
+  volume: number
+  setVolume: (volume: number) => void
+  play: (sound: SoundName) => void
+}
+
+export interface SoundProviderProps {
+  /** Controlled enabled state. */
+  enabled?: boolean
+  /** Uncontrolled initial enabled state (default: true). */
+  defaultEnabled?: boolean
+  onEnabledChange?: (enabled: boolean) => void
+  /** Master volume from 0 to 1 (default: 0.55). */
+  volume?: number
+  /** Play FF7 cursor blip automatically on hover/focus of interactive Materia UI items (default: true). */
+  autoCursorSound?: boolean
+  children: React.ReactNode
+}
+
+const NOOP_CONTEXT: SoundContextValue = {
+  enabled: false,
+  setEnabled: () => {},
+  volume: 0.55,
+  setVolume: () => {},
+  play: () => {},
+}
+
+const SoundContext = React.createContext<SoundContextValue>(NOOP_CONTEXT)
+
+// Singleton Web Audio engine shared across the app for 0ms polyphonic playback.
+let sharedCtx: AudioContext | null = null
+const bufferCache = new Map<SoundName, AudioBuffer>()
+const pendingDecodes = new Map<SoundName, Promise<AudioBuffer | null>>()
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null
+  const Ctor =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext
+  if (!Ctor) return null
+  if (!sharedCtx) {
+    try {
+      sharedCtx = new Ctor()
+    } catch {
+      return null
+    }
+  }
+  if (sharedCtx.state === 'suspended') {
+    sharedCtx.resume().catch(() => {})
+  }
+  return sharedCtx
+}
+
+function base64ToArrayBuffer(b64: string): ArrayBuffer {
+  const binary = atob(b64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i)
+  }
+  return bytes.buffer
+}
+
+function loadBuffer(
+  ctx: AudioContext,
+  name: SoundName,
+): Promise<AudioBuffer | null> {
+  const cached = bufferCache.get(name)
+  if (cached) return Promise.resolve(cached)
+
+  const inflight = pendingDecodes.get(name)
+  if (inflight) return inflight
+
+  const promise = new Promise<AudioBuffer | null>((resolve) => {
+    try {
+      const ab = base64ToArrayBuffer(SOUND_MP3_BASE64[name])
+      ctx
+        .decodeAudioData(ab)
+        .then((decoded) => {
+          bufferCache.set(name, decoded)
+          pendingDecodes.delete(name)
+          resolve(decoded)
+        })
+        .catch(() => {
+          pendingDecodes.delete(name)
+          resolve(null)
+        })
+    } catch {
+      pendingDecodes.delete(name)
+      resolve(null)
+    }
+  })
+  pendingDecodes.set(name, promise)
+  return promise
+}
+
+// Module-level active player reference so imperative helpers (e.g. createToaster) can trigger sounds too.
+let activePlay: ((sound: SoundName) => void) | null = null
+
+/** Imperatively play a sound using the active SoundProvider (safe no-op if disabled or unmounted). */
+export function playSound(sound: SoundName): void {
+  activePlay?.(sound)
+}
+
+const CURSOR_SELECTOR = [
+  '.mako-command-item:not([data-disabled]):not([aria-disabled="true"])',
+  '.mako-menu-item:not([data-disabled]):not([aria-disabled="true"])',
+  '.mako-select-item:not([data-disabled]):not([aria-disabled="true"])',
+  '.mako-combobox-item:not([data-disabled]):not([aria-disabled="true"])',
+  '.mako-tabs-tab:not(:disabled)',
+  '.mako-menubar-trigger:not(:disabled)',
+  '.mako-accordion-trigger:not(:disabled)',
+  '.mako-collapsible-trigger:not(:disabled)',
+  '.mako-pagination-btn:not(:disabled):not([data-disabled])',
+  '.mako-calendar-day:not(:disabled)',
+  '.mako-calendar-nav:not(:disabled)',
+  '.mako-navmenu-trigger:not(:disabled)',
+  '.mako-navmenu-link',
+  '.mako-radio:not([data-disabled])',
+  '.mako-button:not(:disabled)',
+].join(', ')
+
+export function SoundProvider({
+  enabled: controlledEnabled,
+  defaultEnabled = true,
+  onEnabledChange,
+  volume: initialVolume = 0.55,
+  autoCursorSound = true,
+  children,
+}: SoundProviderProps) {
+  const [uncontrolledEnabled, setUncontrolledEnabled] =
+    React.useState(defaultEnabled)
+  const [volume, setVolume] = React.useState(initialVolume)
+  const enabled = controlledEnabled ?? uncontrolledEnabled
+
+  const setEnabled = React.useCallback(
+    (next: boolean) => {
+      if (controlledEnabled === undefined) setUncontrolledEnabled(next)
+      onEnabledChange?.(next)
+    },
+    [controlledEnabled, onEnabledChange],
+  )
+
+  const enabledRef = React.useRef(enabled)
+  const volumeRef = React.useRef(volume)
+  enabledRef.current = enabled
+  volumeRef.current = volume
+
+  const lastPlayedAt = React.useRef<Partial<Record<SoundName, number>>>({})
+
+  const play = React.useCallback((sound: SoundName) => {
+    if (!enabledRef.current) return
+    const now = performance.now()
+    const minGap = sound === 'cursor' ? 35 : 20
+    if (now - (lastPlayedAt.current[sound] ?? 0) < minGap) return
+    lastPlayedAt.current[sound] = now
+
+    const ctx = getAudioContext()
+    if (!ctx) return
+
+    const playBuffer = (buf: AudioBuffer) => {
+      try {
+        const src = ctx.createBufferSource()
+        const gain = ctx.createGain()
+        gain.gain.value = Math.max(0, Math.min(1, volumeRef.current))
+        src.buffer = buf
+        src.connect(gain)
+        gain.connect(ctx.destination)
+        src.start(0)
+      } catch {
+        // Ignore playback errors (e.g. autoplay blocked prior to gesture)
+      }
+    }
+
+    const cached = bufferCache.get(sound)
+    if (cached) {
+      playBuffer(cached)
+    } else {
+      loadBuffer(ctx, sound).then((buf) => {
+        if (buf && enabledRef.current) playBuffer(buf)
+      })
+    }
+  }, [])
+
+  // Pre-warm audio buffers after first user gesture for zero-latency playback.
+  React.useEffect(() => {
+    if (!enabled) return
+    const warm = () => {
+      const ctx = getAudioContext()
+      if (!ctx) return
+      ;(Object.keys(SOUND_MP3_BASE64) as SoundName[]).forEach((name) => {
+        loadBuffer(ctx, name)
+      })
+      window.removeEventListener('pointerdown', warm, true)
+      window.removeEventListener('keydown', warm, true)
+    }
+    window.addEventListener('pointerdown', warm, true)
+    window.addEventListener('keydown', warm, true)
+    return () => {
+      window.removeEventListener('pointerdown', warm, true)
+      window.removeEventListener('keydown', warm, true)
+    }
+  }, [enabled])
+
+  // Register imperative player for non-React helpers (e.g. createToaster).
+  React.useEffect(() => {
+    activePlay = play
+    return () => {
+      if (activePlay === play) activePlay = null
+    }
+  }, [play])
+
+  // Automatic cursor blip on hover/focus of interactive FF7 items.
+  React.useEffect(() => {
+    if (!enabled || !autoCursorSound) return
+    let lastTarget: Element | null = null
+
+    const handleEnter = (e: Event) => {
+      const target = e.target
+      if (!(target instanceof Element)) return
+      const match = target.closest(CURSOR_SELECTOR)
+      if (!match || match === lastTarget) return
+      lastTarget = match
+      play('cursor')
+    }
+
+    const handleLeave = (e: Event) => {
+      const target = e.target
+      if (!(target instanceof Element)) return
+      if (lastTarget && target === lastTarget) {
+        lastTarget = null
+      }
+    }
+
+    document.addEventListener('pointerover', handleEnter, true)
+    document.addEventListener('focusin', handleEnter, true)
+    document.addEventListener('pointerout', handleLeave, true)
+    return () => {
+      document.removeEventListener('pointerover', handleEnter, true)
+      document.removeEventListener('focusin', handleEnter, true)
+      document.removeEventListener('pointerout', handleLeave, true)
+    }
+  }, [enabled, autoCursorSound, play])
+
+  const value = React.useMemo<SoundContextValue>(
+    () => ({ enabled, setEnabled, volume, setVolume, play }),
+    [enabled, setEnabled, volume, play],
+  )
+
+  return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>
+}
+
+export function useSound(): SoundContextValue {
+  return React.useContext(SoundContext)
+}

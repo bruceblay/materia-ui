@@ -8,6 +8,7 @@ import {
   AlertDialogTitle as UiAlertDialogTitle,
   AlertDialogTrigger as UiAlertDialogTrigger,
 } from '@ui-sdk/react/alert-dialog'
+import { playSound } from './sound'
 
 export interface AlertDialogProps {
   open?: boolean
@@ -26,7 +27,10 @@ export function AlertDialog({
     <UiAlertDialog
       open={open}
       defaultOpen={defaultOpen}
-      onOpenChange={(next) => onOpenChange?.(next)}
+      onOpenChange={(next) => {
+        playSound(next ? 'modalOpen' : 'cancel')
+        onOpenChange?.(next)
+      }}
     >
       {children}
     </UiAlertDialog>

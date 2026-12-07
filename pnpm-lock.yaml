@@ -10,12 +10,12 @@ importers:
 
   apps/playground:
     dependencies:
-      '@materia-ui/css':
-        specifier: workspace:*
-        version: link:../../packages/css
-      '@materia-ui/react':
+      '@bruceblay/materia-ui':
         specifier: workspace:*
         version: link:../../packages/react
+      '@bruceblay/materia-ui-css':
+        specifier: workspace:*
+        version: link:../../packages/css
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -47,7 +47,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@materia-ui/css':
+      '@bruceblay/materia-ui-css':
         specifier: workspace:*
         version: link:../css
       '@ui-sdk/core':

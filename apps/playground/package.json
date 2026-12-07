@@ -8,8 +8,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@materia-ui/css": "workspace:*",
-    "@materia-ui/react": "workspace:*",
+    "@bruceblay/materia-ui": "workspace:*",
+    "@bruceblay/materia-ui-css": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

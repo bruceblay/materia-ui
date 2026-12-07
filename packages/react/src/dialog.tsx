@@ -9,6 +9,7 @@ import {
   DialogTrigger as UiDialogTrigger,
 } from '@ui-sdk/react/dialog'
 import { Window, type WindowProps } from './window'
+import { playSound } from './sound'
 
 export interface DialogProps {
   open?: boolean
@@ -22,7 +23,10 @@ export function Dialog({ open, defaultOpen, onOpenChange, children }: DialogProp
     <UiDialog
       open={open}
       defaultOpen={defaultOpen}
-      onOpenChange={(next) => onOpenChange?.(next)}
+      onOpenChange={(next) => {
+        playSound(next ? 'modalOpen' : 'cancel')
+        onOpenChange?.(next)
+      }}
     >
       {children}
     </UiDialog>

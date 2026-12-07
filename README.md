@@ -1,22 +1,47 @@
 # materia-ui
 
-A fan-made UI library (pure CSS + React 19 components) recreating the look and feel of late-90s PlayStation JRPG menus (Final Fantasy VII style).
+A 1997 PlayStation *Final Fantasy VII* UI component library for React 19 and CSS — featuring 45 shadcn-style components, accessible keyboard interactions (`@ui-sdk/react`), 6 classic FF7 Window Color themes, and bundled Web Audio menu sound effects.
 
-> **Disclaimer:** Not affiliated with or endorsed by Square Enix. All assets are original CSS/SVG and open-licensed fonts (`M PLUS 1p`, SIL OFL 1.1).
+## Packages
 
-## Workspace Layout
+- [`@bruceblay/materia-ui`](./packages/react) — React 19 components, hooks, and bundled FF7 SFX
+- [`@bruceblay/materia-ui-css`](./packages/css) — Framework-free FF7 CSS, tokens, fonts, and sprites
+- [`apps/playground`](./apps/playground) — Interactive documentation site built with `@bruceblay/materia-ui`
 
-- `packages/css` (`@materia-ui/css`) — Design tokens, bundled `M PLUS 1p` font, and pure CSS components.
-- `packages/react` (`@materia-ui/react`) — Keyboard-first React 19 components built on `@ui-sdk/react` and `@materia-ui/css`.
-- `apps/playground` — Interactive Vite playground with Party, Item, Magic, Materia, Status, Battle HUD, and live 4-corner Window Color Config screens.
-- `taste/ff7/index.html` — Measured design-system canvas generated with the `extract-taste` skill.
+## Quick Start
 
-## Commands
+```bash
+npm install @bruceblay/materia-ui
+```
+
+```tsx
+import '@bruceblay/materia-ui/styles.css'
+import { SoundProvider, Window, Button } from '@bruceblay/materia-ui'
+
+export function App() {
+  return (
+    <SoundProvider defaultEnabled>
+      <Window>
+        <Button>New Game</Button>
+      </Window>
+    </SoundProvider>
+  )
+}
+```
+
+## Development
 
 ```bash
 pnpm install
-pnpm build       # Build @materia-ui/css and @materia-ui/react
-pnpm test        # Run CSS check + React Vitest suite
-pnpm typecheck   # Type-check all packages and playground
-pnpm dev         # Start the interactive playground
+pnpm build
+pnpm test
+pnpm dev
 ```
+
+## Disclaimer
+
+Unofficial fan-made library. *Final Fantasy VII* is a trademark of Square Enix Holdings Co., Ltd.
+
+## License
+
+MIT

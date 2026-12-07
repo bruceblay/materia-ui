@@ -5,6 +5,7 @@ import {
   TabsPanel as UiTabsPanel,
   TabsTab as UiTabsTab,
 } from '@ui-sdk/react/tabs'
+import { playSound } from './sound'
 
 export interface TabsProps {
   value?: string
@@ -28,7 +29,10 @@ export function Tabs({
       value={value}
       defaultValue={defaultValue}
       onValueChange={(next) => {
-        if (next != null) onValueChange?.(next)
+        if (next != null) {
+          playSound('cursor')
+          onValueChange?.(next)
+        }
       }}
       orientation={orientation}
       className={['mako-tabs', className].filter(Boolean).join(' ')}

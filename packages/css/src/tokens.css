@@ -84,3 +84,39 @@
   /* Motion */
   --mako-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
+/* FF7 Config -> Window Color presets */
+:root[data-mako-theme="mako"] {
+  --mako-win-tl: #007458;
+  --mako-win-tr: #005442;
+  --mako-win-bl: #003428;
+  --mako-win-br: #001812;
+}
+
+:root[data-mako-theme="crimson"] {
+  --mako-win-tl: #941628;
+  --mako-win-tr: #6e1020;
+  --mako-win-bl: #440814;
+  --mako-win-br: #20040a;
+}
+
+:root[data-mako-theme="amethyst"] {
+  --mako-win-tl: #5c1c94;
+  --mako-win-tr: #421270;
+  --mako-win-bl: #280a48;
+  --mako-win-br: #120424;
+}
+
+:root[data-mako-theme="midnight"] {
+  --mako-win-tl: #242636;
+  --mako-win-tr: #181a26;
+  --mako-win-bl: #10121c;
+  --mako-win-br: #06070c;
+}
+
+:root[data-mako-theme="gold"] {
+  --mako-win-tl: #8a6410;
+  --mako-win-tr: #684a0c;
+  --mako-win-bl: #402c06;
+  --mako-win-br: #1e1402;
+}

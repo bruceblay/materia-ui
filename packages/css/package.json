@@ -1,8 +1,20 @@
 {
-  "name": "@materia-ui/css",
+  "name": "@bruceblay/materia-ui-css",
   "version": "0.1.0",
-  "description": "Fan-made CSS that recreates the look of late-90s JRPG menus (Final Fantasy VII style). Framework-free.",
+  "description": "Fan-made CSS that recreates the look of 1997 PlayStation Final Fantasy VII menus. Framework-free.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bruceblay/materia-ui.git",
+    "directory": "packages/css"
+  },
+  "homepage": "https://github.com/bruceblay/materia-ui#readme",
+  "bugs": {
+    "url": "https://github.com/bruceblay/materia-ui/issues"
+  },
   "type": "module",
   "files": ["dist", "README.md", "LICENSE"],
   "style": "./dist/mako.css",

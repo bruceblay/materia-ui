@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Listbox, ListboxItem } from '@ui-sdk/react/listbox'
+import { playSound } from './sound'
 
 export interface CommandListProps {
   /** Accessible name for the menu/command list. */
@@ -62,9 +63,15 @@ export function CommandList({
       value={value}
       defaultValue={defaultValue}
       onValueChange={(next) => {
-        if (!Array.isArray(next)) onValueChange?.(next)
+        if (!Array.isArray(next)) {
+          if (next != null) playSound('confirm')
+          onValueChange?.(next)
+        }
       }}
-      onHighlight={(next) => onHighlight?.(next)}
+      onHighlight={(next) => {
+        if (next != null) playSound('cursor')
+        onHighlight?.(next)
+      }}
       orientation={orientation}
       loop={loop}
       activation={activation}

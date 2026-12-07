@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Radio, RadioGroup as UiRadioGroup, RadioIndicator } from '@ui-sdk/react/radio'
+import { playSound } from './sound'
 
 export interface RadioGroupProps {
   value?: string
@@ -27,7 +28,10 @@ export function RadioGroup({
       value={value}
       defaultValue={defaultValue}
       onValueChange={(next) => {
-        if (next != null) onValueChange?.(next)
+        if (next != null) {
+          playSound('confirm')
+          onValueChange?.(next)
+        }
       }}
       data-orientation={orientation}
       disabled={disabled}

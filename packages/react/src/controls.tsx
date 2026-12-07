@@ -7,6 +7,7 @@ import {
   SliderTrack as UiSliderTrack,
 } from '@ui-sdk/react/slider'
 import { Switch as UiSwitch } from '@ui-sdk/react/switch'
+import { playSound } from './sound'
 
 export interface SliderProps {
   value?: number
@@ -48,7 +49,10 @@ export function Slider({
       disabled={disabled}
       onValueChange={(next) => {
         const num = Array.isArray(next) ? next[0] : next
-        if (typeof num === 'number') onValueChange?.(num)
+        if (typeof num === 'number') {
+          playSound('cursor')
+          onValueChange?.(num)
+        }
       }}
       className={['mako-slider', className].filter(Boolean).join(' ')}
     >
@@ -93,7 +97,10 @@ export function Switch({
       defaultChecked={checked === undefined ? defaultChecked : undefined}
       disabled={disabled}
       aria-label={ariaLabel}
-      onCheckedChange={(next) => onCheckedChange?.(next)}
+      onCheckedChange={(next) => {
+        playSound(next ? 'toggleOn' : 'toggleOff')
+        onCheckedChange?.(next)
+      }}
       className={['mako-switch', className].filter(Boolean).join(' ')}
     >
       <span className="mako-switch-option mako-switch-option--off">{offLabel}</span>

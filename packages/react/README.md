@@ -1,43 +1,57 @@
-# @materia-ui/react
+# @bruceblay/materia-ui
 
-Fan-made React 19 UI component library with the look and feel of late-90s JRPG menus (Final Fantasy VII style). Accessible keyboard-first behaviour powered by [`@ui-sdk/react`](https://ui-sdk.dev).
-
-> **Disclaimer:** Fan-made open-source project inspired by 1997 JRPG UI aesthetics. Not affiliated with or endorsed by Square Enix. All assets are original CSS/SVG and open-licensed fonts (`M PLUS 1p`, SIL OFL 1.1).
+A React 19 UI component library inspired by the 1997 PlayStation *Final Fantasy VII* menu system — with 45 shadcn-style components, accessible keyboard navigation via `@ui-sdk/react`, bundled pixel fonts & sprites, 4-corner FF7 window themes, and opt-in authentic menu SFX.
 
 ## Install
 
 ```bash
-npm install @materia-ui/react
+npm install @bruceblay/materia-ui
 ```
 
-## Usage
+## Quick Start
+
+Import the stylesheet once at your app entry point, then use components anywhere:
 
 ```tsx
-import '@materia-ui/react/styles.css'
-import { Window, CommandList, CommandItem, Gauge, MateriaSlots } from '@materia-ui/react'
+import '@bruceblay/materia-ui/styles.css'
+import { SoundProvider, Window, Button, Command, CommandItem } from '@bruceblay/materia-ui'
 
-export function Menu() {
+export function App() {
   return (
-    <Window>
-      <CommandList aria-label="Main Menu" onValueChange={(cmd) => console.log(cmd)}>
-        <CommandItem value="item">Item</CommandItem>
-        <CommandItem value="magic">Magic</CommandItem>
-        <CommandItem value="materia">Materia</CommandItem>
-        <CommandItem value="save" disabled>Save</CommandItem>
-      </CommandList>
-    </Window>
+    <SoundProvider defaultEnabled>
+      <Window>
+        <Command aria-label="Main Menu" defaultValue="item">
+          <CommandItem value="item">Item</CommandItem>
+          <CommandItem value="magic">Magic</CommandItem>
+          <CommandItem value="materia">Materia</CommandItem>
+          <CommandItem value="equip">Equip</CommandItem>
+        </Command>
+        <Button onClick={() => console.log('Confirmed!')}>Continue</Button>
+      </Window>
+    </SoundProvider>
   )
 }
 ```
 
-## Components
+## Window Color Themes
 
-- `Window`, `Cursor`, `Banner`
-- `Button`
-- `CommandList`, `CommandItem` (vertical, horizontal, or multi-column grid with roving arrow-key focus)
-- `Gauge` (`hp`, `mp`, `exp`, `limit`, `atb`)
-- `MateriaOrb`, `MateriaSlots`, `MateriaStars`
-- `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogClose`, `DialogBox` (typewriter)
-- `Tabs`, `TabsList`, `Tab`, `TabsPanel`
-- `Slider`, `Switch`
-- `CharacterCard`, `StatTable`, `Counter`
+Switch between 6 FF7 *Config → Window Color* presets by setting `data-mako-theme` on `<html>` (or pass custom 4-corner hex colors directly via `<Window corners={{ tl, tr, bl, br }}>`):
+
+- Classic Blue *(default)*
+- `data-mako-theme="mako"`
+- `data-mako-theme="crimson"`
+- `data-mako-theme="amethyst"`
+- `data-mako-theme="midnight"`
+- `data-mako-theme="gold"`
+
+## Sound Effects
+
+Wrap your app in `<SoundProvider defaultEnabled>` for zero-config Web Audio playback across menus, buttons, dialogs, drawers, toggles, sliders, tabs, and toasts. Use `useSound()` to toggle audio or trigger sounds (`cursor`, `confirm`, `cancel`, `modalOpen`, `toggleOn`, `toggleOff`, `toast`, `error`, `save`) imperatively.
+
+## Disclaimer
+
+This is an unofficial, non-commercial fan project. *Final Fantasy VII* is a trademark of Square Enix Holdings Co., Ltd. Not affiliated with or endorsed by Square Enix.
+
+## License
+
+MIT

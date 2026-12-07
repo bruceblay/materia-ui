@@ -18,11 +18,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-  CharacterCard,
   Checkbox,
   Command,
   CommandItem,
-  Counter,
   Dialog,
   DialogBox,
   DialogClose,
@@ -49,12 +47,17 @@ import {
   TabsList,
   TabsPanel,
   Window,
-} from '@materia-ui/react'
+} from '@bruceblay/materia-ui'
+
+import { NEW_BATCH_DOCS } from './registry-batch2'
+import { BATCH3_DOCS } from './registry-batch3'
+import { BATCH4_DOCS } from './registry-batch4'
 
 export interface DocEntry {
   id: string
   name: string
   category: 'components' | 'demos'
+  isNew?: boolean
   description: string
   code: string
   Preview: React.FC
@@ -131,9 +134,9 @@ function ButtonDemo() {
         <Button disabled>Save</Button>
       </div>
       <div style={{ display: 'flex', gap: 20, alignItems: 'center' }}>
-        <Button size="sm">Small</Button>
-        <Button size="md">Default</Button>
-        <Button size="lg">Large</Button>
+        <Button size="sm" onClick={() => setClicks((c) => c + 1)}>Small</Button>
+        <Button size="md" onClick={() => setClicks((c) => c + 1)}>Default</Button>
+        <Button size="lg" onClick={() => setClicks((c) => c + 1)}>Large</Button>
       </div>
       <div className="docs-state-readout">Clicks: {clicks}</div>
     </div>
@@ -457,99 +460,14 @@ function TabsDemo() {
   )
 }
 
-function FullMainMenuDemo() {
-  const [cmd, setCmd] = React.useState<string | null>('item')
-  return (
-    <div style={{ position: 'relative', width: '100%', maxWidth: 780, minHeight: 460 }}>
-      <div style={{ paddingTop: 22, paddingRight: 132, paddingBottom: 30 }}>
-        <Window style={{ display: 'grid', gap: 18, padding: '14px 44px 18px 18px' }}>
-          <CharacterCard
-            name="Cloud"
-            level={48}
-            hp={2345}
-            maxHp={2345}
-            mp={559}
-            maxMp={559}
-            expPercent={58}
-            limitPercent={26}
-            limitLevel={2}
-            portrait="/portraits/cloud.png"
-          />
-          <CharacterCard
-            name="Cait Sith"
-            level={48}
-            hp={2080}
-            maxHp={2080}
-            mp={590}
-            maxMp={590}
-            expPercent={86}
-            limitPercent={100}
-            limitLevel={2}
-            portrait="/portraits/cait-sith.png"
-          />
-          <CharacterCard
-            name="Barret"
-            level={44}
-            hp={2067}
-            maxHp={2067}
-            mp={458}
-            maxMp={458}
-            expPercent={72}
-            limitPercent={76}
-            limitLevel={2}
-            portrait="/portraits/barret.png"
-          />
-        </Window>
-      </div>
-      <div style={{ position: 'absolute', top: 0, right: 0, width: 174, zIndex: 10 }}>
-        <Window compact style={{ paddingLeft: 14 }}>
-          <Command aria-label="Main Menu" value={cmd} onValueChange={setCmd}>
-            <CommandItem value="item">Item</CommandItem>
-            <CommandItem value="magic">Magic</CommandItem>
-            <CommandItem value="materia">Materia</CommandItem>
-            <CommandItem value="equip">Equip</CommandItem>
-            <CommandItem value="status">Status</CommandItem>
-            <CommandItem value="config">Config</CommandItem>
-            <CommandItem value="save" disabled>
-              Save
-            </CommandItem>
-          </Command>
-        </Window>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          right: 0,
-          bottom: 0,
-          zIndex: 12,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-end',
-        }}
-      >
-        <Counter
-          style={{ width: 196 }}
-          items={[
-            { label: 'Time', value: '30:30:46' },
-            { label: 'Gil', value: '47957' },
-          ]}
-        />
-        <Window compact style={{ minWidth: 340, marginTop: -2 }}>
-          Rocket Launch Pad Area
-        </Window>
-      </div>
-    </div>
-  )
-}
-
-export const DOCS: DocEntry[] = [
+const BASE_DOCS: DocEntry[] = [
   {
     id: 'alert',
     name: 'Alert',
     category: 'components',
     description: 'Field notification banner with default, warning (yellow), and destructive (red) variants.',
     Preview: AlertDemo,
-    code: `import { Alert, AlertTitle, AlertDescription } from '@materia-ui/react'
+    code: `import { Alert, AlertTitle, AlertDescription } from '@bruceblay/materia-ui'
 
 <Alert>
   <AlertTitle>Item Acquired</AlertTitle>
@@ -566,7 +484,7 @@ export const DOCS: DocEntry[] = [
   AlertDialog, AlertDialogTrigger, AlertDialogContent,
   AlertDialogTitle, AlertDialogDescription,
   AlertDialogAction, AlertDialogCancel,
-} from '@materia-ui/react'
+} from '@bruceblay/materia-ui'
 
 <AlertDialog>
   <AlertDialogTrigger>Overwrite FILE 01</AlertDialogTrigger>
@@ -584,7 +502,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Compact bevelled status plaque inspired by FF7 corner screen titles and FILE labels.',
     Preview: BadgeDemo,
-    code: `import { Badge } from '@materia-ui/react'
+    code: `import { Badge } from '@bruceblay/materia-ui'
 
 <Badge>Status</Badge>
 <Badge variant="cyan">FILE 01</Badge>
@@ -597,7 +515,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Framed bevel button and ghost command action with the pixel-extracted FF7 gloved cursor on hover and focus.',
     Preview: ButtonDemo,
-    code: `import { Button } from '@materia-ui/react'
+    code: `import { Button } from '@bruceblay/materia-ui'
 
 <Button>Confirm</Button>
 <Button variant="ghost">Ghost Action</Button>
@@ -610,7 +528,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Composable full-bleed cylindrical bevel window with Header, Title, Description, Content, and Footer.',
     Preview: CardDemo,
-    code: `import { Card, CardHeader, CardTitle, CardContent, CardFooter, Separator } from '@materia-ui/react'
+    code: `import { Card, CardHeader, CardTitle, CardContent, CardFooter, Separator } from '@bruceblay/materia-ui'
 
 <Card>
   <CardHeader>
@@ -627,7 +545,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Accessible @ui-sdk/react/checkbox rendered as a pixel-extracted empty Materia socket that slots in a glowing orb when checked.',
     Preview: CheckboxDemo,
-    code: `import { Checkbox } from '@materia-ui/react'
+    code: `import { Checkbox } from '@bruceblay/materia-ui'
 
 <Checkbox defaultChecked>Link All Materia</Checkbox>`,
   },
@@ -637,7 +555,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Keyboard-first command menu powered by @ui-sdk/react/listbox with overlapping gloved hand cursor.',
     Preview: CommandDemo,
-    code: `import { Window, Command, CommandItem } from '@materia-ui/react'
+    code: `import { Window, Command, CommandItem } from '@bruceblay/materia-ui'
 
 <Window compact>
   <Command aria-label="Main Menu" onValueChange={console.log}>
@@ -653,7 +571,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Modal dialog (@ui-sdk/react/dialog) plus inline typewriter DialogBox for RPG field speech.',
     Preview: DialogDemo,
-    code: `import { DialogBox } from '@materia-ui/react'
+    code: `import { DialogBox } from '@bruceblay/materia-ui'
 
 <DialogBox
   speaker="Innkeeper"
@@ -667,7 +585,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Mirrors FF7 Name Entry: transparent field directly on the window gradient with segmented periwinkle underline dashes.',
     Preview: InputDemo,
-    code: `import { Input, Label } from '@materia-ui/react'
+    code: `import { Input, Label } from '@bruceblay/materia-ui'
 
 <Label htmlFor="hero-name">Please enter a name.</Label>
 <Input id="hero-name" defaultValue="Cloud" />`,
@@ -678,7 +596,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'FF7 HP/MP glowing underlines and 3px metallic-cased EXP, Limit, and ATB progress bars (@ui-sdk/react/progress).',
     Preview: ProgressDemo,
-    code: `import { Progress, Gauge } from '@materia-ui/react'
+    code: `import { Progress, Gauge } from '@bruceblay/materia-ui'
 
 <Gauge variant="hp" label="HP" value={2345} max={2345} />
 <Progress variant="exp" label="next level" value={68} />
@@ -690,7 +608,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Vertical or horizontal choice list (@ui-sdk/react/radio) with the gloved hand cursor marking the selected choice.',
     Preview: RadioGroupDemo,
-    code: `import { RadioGroup, RadioGroupItem } from '@materia-ui/react'
+    code: `import { RadioGroup, RadioGroupItem } from '@bruceblay/materia-ui'
 
 <RadioGroup orientation="horizontal" defaultValue="recommended">
   <RadioGroupItem value="active">Active</RadioGroupItem>
@@ -704,7 +622,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Floating overlapping popup menu modeled on FF7 Item Arrange, powered by @ui-sdk/react/select.',
     Preview: SelectDemo,
-    code: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@materia-ui/react'
+    code: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@bruceblay/materia-ui'
 
 <Select defaultValue="field">
   <SelectTrigger aria-label="Arrange">
@@ -723,7 +641,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Horizontal or vertical metallic silver bevel divider (@ui-sdk/react/separator).',
     Preview: SeparatorDemo,
-    code: `import { Separator } from '@materia-ui/react'
+    code: `import { Separator } from '@bruceblay/materia-ui'
 
 <Separator />
 <Separator orientation="vertical" />`,
@@ -734,7 +652,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Config-accurate translucent slate rail with pixel-extracted flush metallic block thumb (@ui-sdk/react/slider).',
     Preview: SliderDemo,
-    code: `import { Slider } from '@materia-ui/react'
+    code: `import { Slider } from '@bruceblay/materia-ui'
 
 <Slider
   aria-label="Battle speed"
@@ -749,7 +667,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Config-style binary toggle (Mono / Stereo, Initial / Memory) powered by @ui-sdk/react/switch.',
     Preview: SwitchDemo,
-    code: `import { Switch } from '@materia-ui/react'
+    code: `import { Switch } from '@bruceblay/materia-ui'
 
 <Switch
   aria-label="Sound"
@@ -764,7 +682,7 @@ export const DOCS: DocEntry[] = [
     category: 'components',
     description: 'Tabbed header bar and panel (@ui-sdk/react/tabs) modeled on FF7 Item / Use / Key Items.',
     Preview: TabsDemo,
-    code: `import { Tabs, TabsList, Tab, TabsPanel } from '@materia-ui/react'
+    code: `import { Tabs, TabsList, Tab, TabsPanel } from '@bruceblay/materia-ui'
 
 <Tabs defaultValue="use">
   <TabsList aria-label="Item tabs">
@@ -775,12 +693,14 @@ export const DOCS: DocEntry[] = [
   <TabsPanel value="key">Lunar Harp</TabsPanel>
 </Tabs>`,
   },
-  {
-    id: 'demo-main-menu',
-    name: 'FF7 Main Menu',
-    category: 'demos',
-    description: 'Full overlapping PlayStation Main Menu composition combining Window, CharacterCard, Gauge, CommandList, and Counter.',
-    Preview: FullMainMenuDemo,
-    code: `// Composed from Window, CharacterCard, CommandList, and Counter`,
-  },
+]
+
+export const DOCS: DocEntry[] = [
+  ...[
+    ...BASE_DOCS.filter((d) => d.category === 'components'),
+    ...NEW_BATCH_DOCS,
+    ...BATCH3_DOCS,
+    ...BATCH4_DOCS,
+  ].sort((a, b) => a.name.localeCompare(b.name)),
+  ...BASE_DOCS.filter((d) => d.category === 'demos'),
 ]

@@ -3,6 +3,7 @@ import {
   Checkbox as UiCheckbox,
   CheckboxIndicator as UiCheckboxIndicator,
 } from '@ui-sdk/react/checkbox'
+import { playSound } from './sound'
 
 export interface CheckboxProps {
   checked?: boolean
@@ -29,7 +30,11 @@ export function Checkbox({
       defaultChecked={checked === undefined ? defaultChecked : undefined}
       disabled={disabled}
       aria-label={children ? undefined : ariaLabel}
-      onCheckedChange={(next) => onCheckedChange?.(Boolean(next))}
+      onCheckedChange={(next) => {
+        const checkedBool = Boolean(next)
+        playSound(checkedBool ? 'toggleOn' : 'toggleOff')
+        onCheckedChange?.(checkedBool)
+      }}
       className="mako-checkbox"
     >
       <UiCheckboxIndicator className="mako-checkbox-indicator" />

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Button as UiButton } from '@ui-sdk/react/button'
+import { playSound } from './sound'
 
 export type ButtonVariant = 'window' | 'ghost' | 'destructive'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -17,6 +18,7 @@ export function Button({
   size = 'md',
   className,
   disabled,
+  onClick,
   children,
   ...rest
 }: ButtonProps) {
@@ -31,7 +33,15 @@ export function Button({
     .join(' ')
 
   return (
-    <UiButton className={classes} disabled={disabled} {...rest}>
+    <UiButton
+      className={classes}
+      disabled={disabled}
+      onClick={(e) => {
+        playSound(variant === 'destructive' ? 'error' : 'confirm')
+        onClick?.(e)
+      }}
+      {...rest}
+    >
       {children}
     </UiButton>
   )

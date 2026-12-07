@@ -6,6 +6,7 @@ import {
   SelectTrigger as UiSelectTrigger,
   SelectValue as UiSelectValue,
 } from '@ui-sdk/react/select'
+import { playSound } from './sound'
 
 export interface SelectProps {
   value?: string | null
@@ -27,7 +28,10 @@ export function Select({
       value={value}
       defaultValue={value === undefined ? defaultValue : undefined}
       onValueChange={(next) => {
-        if (!Array.isArray(next)) onValueChange?.(next)
+        if (!Array.isArray(next)) {
+          if (next != null) playSound('confirm')
+          onValueChange?.(next)
+        }
       }}
       disabled={disabled}
     >
@@ -52,9 +56,20 @@ export function SelectTrigger({
       {...rest}
     >
       {children}
-      <span className="mako-select-caret" aria-hidden="true">
-        ▼
-      </span>
+      <svg
+        className="mako-select-caret"
+        viewBox="0 0 9 6"
+        width="15"
+        height="10"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect x="0" y="0" width="9" height="1" fill="currentColor" />
+        <rect x="1" y="1" width="7" height="1" fill="currentColor" />
+        <rect x="2" y="2" width="5" height="1" fill="currentColor" />
+        <rect x="3" y="3" width="3" height="1" fill="currentColor" />
+        <rect x="4" y="4" width="1" height="1" fill="currentColor" />
+      </svg>
     </UiSelectTrigger>
   )
 }
