@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Button as UiButton } from '@ui-sdk/react/button'
-import { playSound } from './sound'
+import { playSound, type SoundName } from './sound'
 
 export type ButtonVariant = 'window' | 'ghost' | 'destructive'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -10,6 +10,8 @@ export interface ButtonProps
   variant?: ButtonVariant
   size?: ButtonSize
   disabled?: boolean
+  /** Override click sound effect, or pass `false` to silence. */
+  sound?: SoundName | false
   onClick?: (event: React.MouseEvent<HTMLElement>) => void
 }
 
@@ -18,6 +20,7 @@ export function Button({
   size = 'md',
   className,
   disabled,
+  sound,
   onClick,
   children,
   ...rest
@@ -37,7 +40,9 @@ export function Button({
       className={classes}
       disabled={disabled}
       onClick={(e) => {
-        playSound(variant === 'destructive' ? 'error' : 'confirm')
+        if (sound !== false) {
+          playSound(sound ?? (variant === 'destructive' ? 'error' : 'confirm'))
+        }
         onClick?.(e)
       }}
       {...rest}

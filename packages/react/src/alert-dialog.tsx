@@ -95,6 +95,7 @@ export function AlertDialogDescription({
 
 export function AlertDialogAction({
   className,
+  onClick,
   ...rest
 }: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value'>) {
   return (
@@ -103,6 +104,10 @@ export function AlertDialogAction({
       className={['mako-button', 'mako-button--ghost', className]
         .filter(Boolean)
         .join(' ')}
+      onClick={(e) => {
+        playSound('confirm')
+        onClick?.(e)
+      }}
       {...rest}
     />
   )

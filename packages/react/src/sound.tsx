@@ -154,13 +154,36 @@ export function SoundProvider({
   volumeRef.current = volume
 
   const lastPlayedAt = React.useRef<Partial<Record<SoundName, number>>>({})
+  const lastActionAt = React.useRef<number>(0)
+  const lastConfirmAt = React.useRef<number>(0)
 
   const play = React.useCallback((sound: SoundName) => {
     if (!enabledRef.current) return
     const now = performance.now()
-    const minGap = sound === 'cursor' ? 35 : 20
+
+    // 1. Suppress cursor blips for 180ms after any non-cursor action sound
+    //    (prevents programmatic focus-trap / focus-restore / popup-under-pointer double sounds).
+    if (sound === 'cursor' && now - lastActionAt.current < 180) return
+
+    // 2. Suppress cancel for 150ms after a confirm/save/toggle action
+    //    (prevents menu/dialog/date-picker close from playing cancel right after selecting an item).
+    if (sound === 'cancel' && now - lastConfirmAt.current < 150) return
+
+    const minGap = sound === 'cursor' ? 45 : 35
     if (now - (lastPlayedAt.current[sound] ?? 0) < minGap) return
     lastPlayedAt.current[sound] = now
+
+    if (sound !== 'cursor') {
+      lastActionAt.current = now
+    }
+    if (
+      sound === 'confirm' ||
+      sound === 'save' ||
+      sound === 'toggleOn' ||
+      sound === 'toggleOff'
+    ) {
+      lastConfirmAt.current = now
+    }
 
     const ctx = getAudioContext()
     if (!ctx) return
@@ -222,11 +245,26 @@ export function SoundProvider({
     if (!enabled || !autoCursorSound) return
     let lastTarget: Element | null = null
 
-    const handleEnter = (e: Event) => {
+    const handlePointerOver = (e: Event) => {
       const target = e.target
       if (!(target instanceof Element)) return
       const match = target.closest(CURSOR_SELECTOR)
       if (!match || match === lastTarget) return
+      lastTarget = match
+      play('cursor')
+    }
+
+    const handleFocusIn = (e: Event) => {
+      const target = e.target
+      if (!(target instanceof Element)) return
+      const match = target.closest(CURSOR_SELECTOR)
+      if (!match || match === lastTarget) return
+      // Only play cursor blip on genuine keyboard focus, never on mouse click or programmatic focus traps.
+      try {
+        if (!match.matches(':focus-visible')) return
+      } catch {
+        return
+      }
       lastTarget = match
       play('cursor')
     }
@@ -239,12 +277,12 @@ export function SoundProvider({
       }
     }
 
-    document.addEventListener('pointerover', handleEnter, true)
-    document.addEventListener('focusin', handleEnter, true)
+    document.addEventListener('pointerover', handlePointerOver, true)
+    document.addEventListener('focusin', handleFocusIn, true)
     document.addEventListener('pointerout', handleLeave, true)
     return () => {
-      document.removeEventListener('pointerover', handleEnter, true)
-      document.removeEventListener('focusin', handleEnter, true)
+      document.removeEventListener('pointerover', handlePointerOver, true)
+      document.removeEventListener('focusin', handleFocusIn, true)
       document.removeEventListener('pointerout', handleLeave, true)
     }
   }, [enabled, autoCursorSound, play])

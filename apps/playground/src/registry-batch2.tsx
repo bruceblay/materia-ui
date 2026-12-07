@@ -203,6 +203,7 @@ function ToastDemo() {
     <>
       <div style={{ display: 'flex', gap: 16 }}>
         <Button
+          sound={false}
           onClick={() =>
             toaster('Received "Sniper CR" !', {
               description: 'Added to inventory.',
@@ -213,6 +214,7 @@ function ToastDemo() {
         </Button>
         <Button
           variant="ghost"
+          sound={false}
           onClick={() =>
             toaster('Saved to FILE 01', {
               description: 'Rocket Launch Pad Area · 30:30',

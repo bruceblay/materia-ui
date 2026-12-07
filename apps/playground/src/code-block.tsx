@@ -111,7 +111,11 @@ export function CodeBlock({
     <div className="docs-code-card">
       <div className="docs-code-topbar">
         <span className="docs-code-filename">{filename}</span>
-        {onCopy && <Button onClick={onCopy}>Copy</Button>}
+        {onCopy && (
+          <Button sound={false} onClick={onCopy}>
+            Copy
+          </Button>
+        )}
       </div>
       <pre className="docs-code">
         <code>

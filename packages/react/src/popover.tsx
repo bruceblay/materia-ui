@@ -7,6 +7,7 @@ import {
   PopoverTitle as UiPopoverTitle,
   PopoverTrigger as UiPopoverTrigger,
 } from '@ui-sdk/react/popover'
+import { playSound } from './sound'
 
 export interface PopoverProps {
   open?: boolean
@@ -25,7 +26,10 @@ export function Popover({
     <UiPopover
       open={open}
       defaultOpen={defaultOpen}
-      onOpenChange={(next) => onOpenChange?.(next)}
+      onOpenChange={(next) => {
+        playSound(next ? 'modalOpen' : 'cancel')
+        onOpenChange?.(next)
+      }}
     >
       {children}
     </UiPopover>
