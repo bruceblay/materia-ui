@@ -2,6 +2,8 @@
 
 A 1997 PlayStation *Final Fantasy VII* UI component library for React 19 and CSS — featuring 45 shadcn-style components, accessible keyboard interactions (`@ui-sdk/react`), 6 classic FF7 Window Color themes, and bundled Web Audio menu sound effects.
 
+**Docs & Live Playground:** https://materia-ui.com
+
 ## Packages
 
 - [`@bruceblay/materia-ui`](./packages/react) — React 19 components, hooks, and bundled FF7 SFX
