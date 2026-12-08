@@ -115,6 +115,11 @@ function DocsShell() {
     }
   }, [])
 
+  const toggleSfx = (next: boolean) => {
+    setSfxEnabled(next)
+    if (next) play('confirm')
+  }
+
   const toggleBgm = (next: boolean) => {
     setBgmEnabled(next)
     if (!sharedBgm) return
@@ -322,8 +327,9 @@ function DocsShell() {
                 aria-label="Sound effects"
                 offLabel="Off"
                 onLabel="On"
+                sound={false}
                 checked={sfxEnabled}
-                onCheckedChange={setSfxEnabled}
+                onCheckedChange={toggleSfx}
               />
             </div>
           </div>
@@ -567,8 +573,9 @@ function DocsShell() {
                     aria-label="Sound effects"
                     offLabel="Off"
                     onLabel="On"
+                    sound={false}
                     checked={sfxEnabled}
-                    onCheckedChange={setSfxEnabled}
+                    onCheckedChange={toggleSfx}
                   />
                 </div>
               </div>

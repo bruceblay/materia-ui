@@ -142,6 +142,7 @@ export function SoundProvider({
 
   const setEnabled = React.useCallback(
     (next: boolean) => {
+      enabledRef.current = next
       if (controlledEnabled === undefined) setUncontrolledEnabled(next)
       onEnabledChange?.(next)
     },

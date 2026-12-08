@@ -453,7 +453,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: safe center;
-  overflow-x: auto;
+  overflow: visible;
 }
 
 .docs-code-panel {
@@ -641,6 +641,7 @@ body {
   .docs-stage {
     min-height: 240px;
     padding: 22px 12px;
+    overflow-x: auto;
   }
 
   .docs-pager {

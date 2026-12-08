@@ -289,7 +289,7 @@ export const NEW_BATCH_DOCS: DocEntry[] = [
     id: 'avatar',
     name: 'Avatar',
     category: 'components',
-    description: 'Framed portrait box with crisp pixelated rendering and fallback initials (@ui-sdk/react/avatar).',
+    description: 'Sharp-cornered square portrait with crisp pixelated rendering and fallback initials (@ui-sdk/react/avatar).',
     Preview: AvatarDemo,
     code: `import { Avatar, AvatarImage, AvatarFallback } from '@bruceblay/materia-ui'
 
@@ -302,7 +302,7 @@ export const NEW_BATCH_DOCS: DocEntry[] = [
     id: 'breadcrumb',
     name: 'Breadcrumb',
     category: 'components',
-    description: 'Inline navigation trail with cyan chevron separators.',
+    description: 'Inline navigation trail with crisp white separators.',
     Preview: BreadcrumbDemo,
     code: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '@bruceblay/materia-ui'
 
@@ -351,7 +351,7 @@ export const NEW_BATCH_DOCS: DocEntry[] = [
     id: 'table',
     name: 'Table',
     category: 'components',
-    description: 'Inventory and stat table with cyan headers, Reactor7 labels, and tabular bitmap numeric columns.',
+    description: 'Inventory and stat table with cyan headers and right-aligned numeric columns.',
     Preview: TableDemo,
     code: `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@bruceblay/materia-ui'
 

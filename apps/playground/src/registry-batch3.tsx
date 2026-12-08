@@ -562,7 +562,7 @@ export const BATCH3_DOCS: DocEntry[] = [
     name: 'Collapsible',
     category: 'components',
     description:
-      'Single expandable/collapsible section (@ui-sdk/react/collapsible) with FF7 pixel triangle caret and sliding panel.',
+      'Single expandable/collapsible section (@ui-sdk/react/collapsible) with an FF7 pixel triangle caret.',
     Preview: CollapsibleDemo,
     code: `import {
   Collapsible,
@@ -732,7 +732,7 @@ export const BATCH3_DOCS: DocEntry[] = [
     name: 'Pagination',
     category: 'components',
     description:
-      'Page navigator (@ui-sdk/react/pagination) with pixel-crisp Prev/Next arrows, ellipsis collapsing, and active cyan highlight.',
+      'Page navigator (@ui-sdk/react/pagination) with pixel-crisp Prev/Next arrows, ellipsis collapsing, and a cyan active-page underline.',
     Preview: PaginationDemo,
     code: `import { Pagination } from '@bruceblay/materia-ui'
 
@@ -743,7 +743,7 @@ export const BATCH3_DOCS: DocEntry[] = [
     name: 'Skeleton',
     category: 'components',
     description:
-      'Recessed blue-trough loading placeholder with subtle Mako shimmer for pending portraits, stats, and list rows.',
+      'Recessed dark-navy PSX loading placeholder with subtle scanlines and a stepped Mako scan sweep.',
     Preview: SkeletonDemo,
     code: `import { Skeleton, Window } from '@bruceblay/materia-ui'
 

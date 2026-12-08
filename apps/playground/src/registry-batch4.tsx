@@ -212,7 +212,16 @@ function InputGroupDemo() {
 function NavigationMenuDemo() {
   const [dest, setDest] = React.useState('Select a destination')
   return (
-    <div style={{ display: 'grid', gap: 12, placeItems: 'center' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 12,
+        placeItems: 'center',
+        alignContent: 'start',
+        minHeight: 260,
+        paddingTop: 8,
+      }}
+    >
       <NavigationMenu>
         <NavigationMenuItem value="party">
           <NavigationMenuTrigger>Party</NavigationMenuTrigger>
@@ -465,7 +474,7 @@ export const BATCH4_DOCS: DocEntry[] = [
     name: 'Resizable',
     category: 'components',
     description:
-      'Flush two-pane FF7 window layout with a draggable 10px double-ridge metallic seam and keyboard arrow resizing.',
+      'Nestable horizontal and vertical FF7 split-pane layout with a draggable 10px double-ridge metallic seam and keyboard arrow resizing.',
     Preview: ResizableDemo,
     code: `import { ResizablePanelGroup } from '@bruceblay/materia-ui'
 

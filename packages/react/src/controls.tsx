@@ -77,6 +77,8 @@ export interface SwitchProps {
   offLabel?: React.ReactNode
   /** Label shown when checked (e.g. 'Stereo' or 'Memory'). */
   onLabel?: React.ReactNode
+  /** Play toggle sound automatically (default: true). Pass false to silence. */
+  sound?: boolean
   onCheckedChange?: (checked: boolean) => void
   className?: string
 }
@@ -88,6 +90,7 @@ export function Switch({
   'aria-label': ariaLabel,
   offLabel = 'Off',
   onLabel = 'On',
+  sound = true,
   onCheckedChange,
   className,
 }: SwitchProps) {
@@ -98,7 +101,7 @@ export function Switch({
       disabled={disabled}
       aria-label={ariaLabel}
       onCheckedChange={(next) => {
-        playSound(next ? 'toggleOn' : 'toggleOff')
+        if (sound) playSound(next ? 'toggleOn' : 'toggleOff')
         onCheckedChange?.(next)
       }}
       className={['mako-switch', className].filter(Boolean).join(' ')}
